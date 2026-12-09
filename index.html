@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ayushi Dhiman | The Series</title>
-<meta name="claude:search" content="A dark, cinematic streaming-style developer portfolio for Ayushi Dhiman, a B.Tech CSE (AI and ML) student. Visitors pick a profile (Recruiter, Developer, Creative), then browse projects as episode cards, skills, a season-by-season journey and certifications. Looks like a streaming app home screen; also called a Netflix-style portfolio.">
+<title>Ayushi Dhiman | Developer Portfolio</title>
+<meta name="claude:search" content="A dark, cinematic sci-fi developer portfolio for Ayushi Dhiman, a B.Tech CSE (AI and ML) student. Visitors pick a timeline (Recruiter, Developer, Creative), then browse projects, skills, a journey log and certifications. Dark sci-fi look with glitch text, cracked-sky lines and green and gold accents; also called a cinematic or apocalyptic portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0f;--panel:#14141c;--line:#262633;--text:#f2f2f5;--mute:#9a9aaa;--accent:#e11d48;--accent2:#f59e0b;--r:10px}
+:root{--bg:#050807;--panel:#0d1411;--line:#1c2b25;--text:#eef5f1;--mute:#8fa39a;--accent:#34d399;--accent2:#e0b000;--r:10px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
@@ -18,6 +18,29 @@ a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* collapse theme */
+body::before{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:repeating-linear-gradient(0deg,#00000000 0,#00000000 2px,#00000022 3px);mix-blend-mode:multiply;opacity:.55}
+body::after{content:"";position:fixed;inset:0;z-index:199;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,#000000aa 100%)}
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;height:100%;background:none;-webkit-text-fill-color:currentColor;overflow:hidden}
+.glitch::before{color:#34d399;animation:gl1 3.2s infinite steps(1);clip-path:inset(0 0 60% 0);transform:translate(-3px,0)}
+.glitch::after{color:#e0b000;animation:gl2 3.2s infinite steps(1);clip-path:inset(55% 0 0 0);transform:translate(3px,0)}
+@keyframes gl1{0%,88%,100%{opacity:0}90%{opacity:.9;transform:translate(-5px,-1px)}94%{opacity:.8;transform:translate(4px,1px)}}
+@keyframes gl2{0%,86%,100%{opacity:0}89%{opacity:.9;transform:translate(5px,1px)}93%{opacity:.8;transform:translate(-4px,-1px)}}
+.cracks{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.cracks path{stroke:#34d399;stroke-width:1.2;fill:none;filter:drop-shadow(0 0 6px #34d399);stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 3.5s .4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ticker{order:0;overflow:hidden;border-block:1px solid var(--line);background:#07100d;padding:12px 0;white-space:nowrap}
+.ticker div{display:inline-block;padding-left:100%;animation:tick 38s linear infinite;font-family:'Bebas Neue';font-size:22px;letter-spacing:.12em;color:var(--accent2)}
+.ticker b{color:var(--accent);margin:0 14px;font-weight:400}
+@keyframes tick{to{transform:translateX(-100%)}}
+#boot{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--accent);text-align:left;margin-top:22px;min-height:78px;line-height:1.7}
+.poster-card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #34d39922;pointer-events:none}
+.poster-card:hover{box-shadow:0 20px 50px #000a,0 0 30px #34d39933}
+.btn.p{background:var(--accent);color:#03130d}.btn.p:hover{background:#6ee7b7}
+.season.on{background:var(--accent);color:#03130d}
+#home h1{background:linear-gradient(180deg,#fff 35%,#7fa397);-webkit-background-clip:text;background-clip:text}
 </style>
 </head>
 <body>
@@ -43,23 +66,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:520px){.profile,.profile .av{width:104px}.profile .av{height:104px;font-size:48px}}
 </style>
 <div id="intro" role="dialog" aria-label="Choose a profile">
-  <div id="splash"><div class="title bebas">AYUSHI</div><div class="sub">THE SERIES</div></div>
+  <div id="splash"><div class="title bebas glitch" data-text="AYUSHI">AYUSHI</div><div class="sub">INCURSION DETECTED</div><div id="boot" aria-hidden="true"></div></div>
   <div id="picker">
-    <h2>Who's watching?</h2>
+    <h2>Choose your timeline</h2>
     <div class="profiles">
-      <button class="profile" data-p="recruiter"><span class="av" style="background:linear-gradient(135deg,#0ea5e9,#0e7490)">R</span><b>Recruiter</b><small>Resume, certs, skills</small></button>
-      <button class="profile" data-p="developer"><span class="av" style="background:linear-gradient(135deg,#22c55e,#15803d)">&lt;/&gt;</span><b>Developer</b><small>Projects and code</small></button>
-      <button class="profile" data-p="creative"><span class="av" style="background:linear-gradient(135deg,#f59e0b,#b45309)">✦</span><b>Creative</b><small>Story and journey</small></button>
+      <button class="profile" data-p="recruiter"><span class="av" style="background:linear-gradient(135deg,#34d399,#0f766e)">R</span><b>Recruiter</b><small>Certs, skills, proof</small></button>
+      <button class="profile" data-p="developer"><span class="av" style="background:linear-gradient(135deg,#e0b000,#92400e)">&lt;/&gt;</span><b>Developer</b><small>Projects and code</small></button>
+      <button class="profile" data-p="creative"><span class="av" style="background:linear-gradient(135deg,#64748b,#1e293b)">✦</span><b>Creative</b><small>Story and journey</small></button>
     </div>
-    <p style="color:var(--mute);font-size:13px;margin-top:26px;max-width:420px">Every profile sees the same story. It just changes what plays first.</p>
+    <p style="color:var(--mute);font-size:13px;margin-top:26px;max-width:420px">Every timeline holds the same story. It only changes what loads first.</p>
     <button class="skip" id="skip">Skip intro</button>
   </div>
 </div>
 
 <!-- ============ NAV ============ -->
 <style>
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:26px;padding:14px clamp(16px,4vw,48px);background:linear-gradient(#0a0a0fee,#0a0a0f00);transition:background .3s}
-nav.solid{background:#0a0a0ff2;backdrop-filter:blur(8px)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:26px;padding:14px clamp(16px,4vw,48px);background:linear-gradient(#050807ee,#05080700);transition:background .3s}
+nav.solid{background:#050807f2;backdrop-filter:blur(8px)}
 nav .logo{font-family:'Bebas Neue';font-size:26px;color:var(--accent);letter-spacing:.06em;text-decoration:none}
 nav .links{display:flex;gap:20px;font-size:14px;color:var(--mute);overflow-x:auto;scrollbar-width:none}
 nav .links a{text-decoration:none;white-space:nowrap;transition:color .2s}
@@ -70,17 +93,17 @@ nav .who{margin-left:auto;font-size:12px;color:var(--mute);border:1px solid var(
 <nav id="nav">
   <a class="logo" href="#home">AYUSHI</a>
   <div class="links"><a href="#home">Home</a><a href="#originals">Originals</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#certified">Certified</a><a href="#contact">Contact</a></div>
-  <span class="who" id="who">Profile: Recruiter</span>
+  <span class="who" id="who">Timeline: Recruiter</span>
 </nav>
 
 <main id="main" style="display:flex;flex-direction:column">
 
 <!-- ============ HERO ============ -->
 <style>
-#home{order:0;position:relative;min-height:100svh;display:flex;align-items:center;padding:110px clamp(16px,5vw,64px) 80px;background:radial-gradient(60% 70% at 78% 40%,#e11d4833,transparent 70%),radial-gradient(40% 50% at 15% 100%,#f59e0b14,transparent 70%)}
+#home{order:0;position:relative;min-height:100svh;display:flex;align-items:center;padding:110px clamp(16px,5vw,64px) 80px;background:radial-gradient(60% 70% at 78% 40%,#34d39933,transparent 70%),radial-gradient(40% 50% at 15% 100%,#e0b00018,transparent 70%)}
 #home .copy{max-width:640px;z-index:2}
 .tag{color:var(--accent);font-weight:700;letter-spacing:.35em;font-size:12px}
-#home h1{font-size:clamp(76px,15vw,190px);line-height:.88;margin:8px 0 14px;background:linear-gradient(180deg,#fff 40%,#9a9aaa);-webkit-background-clip:text;background-clip:text;color:transparent}
+#home h1{font-size:clamp(76px,15vw,190px);line-height:.88;margin:8px 0 22px;background:linear-gradient(180deg,#fff 40%,#9a9aaa);-webkit-background-clip:text;background-clip:text;color:transparent}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .chips span{font-size:12px;border:1px solid var(--line);background:#ffffff08;padding:3px 10px;border-radius:5px;color:#d6d6e0}
 .role{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--accent2);margin-bottom:10px}
@@ -88,29 +111,29 @@ nav .who{margin-left:auto;font-size:12px;color:var(--mute);border:1px solid var(
 .btns{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:6px;border:0;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,background .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn.p{background:#fff;color:#000}.btn.p:hover{background:#ddd}
+.btn.p{background:var(--accent);color:#03130d}.btn.p:hover{background:#6ee7b7}
 .btn.s{background:#ffffff26;color:#fff}.btn.s:hover{background:#ffffff40}
 .btn.off{opacity:.45;pointer-events:none}
-#home .poster{position:absolute;right:clamp(16px,8vw,130px);top:50%;transform:translateY(-50%);width:clamp(180px,28vw,380px);aspect-ratio:3/4;border-radius:18px;background:linear-gradient(160deg,#3b0a1c,#14141c 70%);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 80px #000a}
+#home .poster{position:absolute;right:clamp(16px,8vw,130px);top:50%;transform:translateY(-50%);width:clamp(180px,28vw,380px);aspect-ratio:3/4;border-radius:18px;background:linear-gradient(160deg,#052e22,#14141c 70%);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 80px #000a}
 #home .poster b{font-family:'Bebas Neue';font-size:clamp(120px,20vw,260px);color:#ffffff14;line-height:1}
 #home .poster em{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;color:var(--mute)}
 @media(max-width:820px){#home .poster{opacity:.35;right:-30px}}
 </style>
 <section id="home">
+  <svg class="cracks" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path d="M700 0 L680 120 L740 210 L700 330 L780 430 L740 560 L800 700"/><path d="M680 120 L590 170 L560 260"/><path d="M740 210 L850 250 L900 340"/><path d="M780 430 L880 470 L940 560"/><path d="M700 330 L610 400 L520 390"/></svg>
   <div class="copy">
-    <div class="tag">A CODING SERIES</div>
-    <h1 class="bebas">AYUSHI<br>DHIMAN</h1>
-    <div class="chips"><span>B.Tech CSE (AI &amp; ML)</span><span>2024 – 2028</span><span>CGPA 7.8</span><span>6 Originals</span><span>Dehradun, India</span></div>
-    <div class="role">FULL-STACK DEVELOPER · REAL-TIME SYSTEMS · AI/ML</div>
-    <p class="lead" id="lead">I build web apps that hold up under pressure: double-booking-proof seat maps, real-time boards and AI features with fallbacks that keep working when the API doesn't.</p>
+    <div class="tag">▲ BUILDING THE ENGINEER I WANT TO BECOME</div>
+    <h1 class="bebas glitch" data-text="AYUSHI DHIMAN">AYUSHI<br>DHIMAN</h1>
+    <p class="lead" id="lead">I’m a B.Tech CSE (AI &amp; ML) student at Graphic Era University, Dehradun, passionate about building meaningful and practical tech solutions.</p>
     <div class="btns">
       <a class="btn p" href="#originals">▶ Play projects</a>
       <a class="btn s" href="#journey">ⓘ My story</a>
-      <a class="btn s off" id="resumeBtn" href="#">Resume</a>
+      <a class="btn s" id="resumeBtn" href="#resume">Resume</a>
     </div>
   </div>
-  <div class="poster" aria-hidden="true"><b>AD</b><em>Add your photo: see the PHOTO note in the code</em></div>
+  <div class="poster" aria-hidden="true"><b>AD</b></div>
 </section>
+<div class="ticker" aria-label="Highlights"><div>6 PROJECTS SHIPPED<b>◆</b>230+ LEETCODE PROBLEMS<b>◆</b>ROW-LEVEL LOCKING, ZERO DOUBLE-BOOKINGS<b>◆</b>REAL-TIME SYNC WITH SOCKET.IO<b>◆</b>AZURE + AWS CERTIFIED<b>◆</b>GSSOC'26 · SSOC'26 CONTRIBUTOR<b>◆</b>CONCURRENCY-SAFE BY DESIGN<b>◆</b>6 PROJECTS SHIPPED<b>◆</b>230+ LEETCODE PROBLEMS<b>◆</b>OPEN TO INTERNSHIPS<b>◆</b></div></div>
 
 <!-- ============ CONTINUE EXPLORING ============ -->
 <style>
@@ -127,14 +150,14 @@ section.row>p.hint{color:var(--mute);font-size:14px;margin-bottom:22px}
 .mini .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--accent)}
 </style>
 <section class="row" id="explore" style="order:1">
-  <div class="eyebrow">CONTINUE EXPLORING</div>
-  <h2 class="bebas">Pick up where you like</h2>
+  <div class="eyebrow">JUMP POINTS</div>
+  <h2 class="bebas">Pick a sector to explore</h2>
   <div class="scroller">
-    <a class="mini" href="#originals" style="background:linear-gradient(135deg,#5b21b6,#1e1b4b)"><b>My Projects</b><small>6 originals</small><i class="bar" style="width:70%"></i></a>
-    <a class="mini" href="#skills" style="background:linear-gradient(135deg,#0e7490,#0c1a2b)"><b>My Skills</b><small>Languages to cloud</small><i class="bar" style="width:45%"></i></a>
-    <a class="mini" href="#journey" style="background:linear-gradient(135deg,#b45309,#2a1405)"><b>My Journey</b><small>5 seasons</small><i class="bar" style="width:30%"></i></a>
-    <a class="mini" href="#certified" style="background:linear-gradient(135deg,#be123c,#2a0610)"><b>Certified</b><small>Azure + AWS</small><i class="bar" style="width:85%"></i></a>
-    <a class="mini" href="#contact" style="background:linear-gradient(135deg,#15803d,#052e16)"><b>Let's Talk</b><small>Open to internships</small><i class="bar" style="width:10%"></i></a>
+    <a class="mini" href="#originals" style="background:linear-gradient(135deg,#0f766e,#052e2b)"><b>My Projects</b><small>6 originals</small><i class="bar" style="width:70%"></i></a>
+    <a class="mini" href="#skills" style="background:linear-gradient(135deg,#334155,#0b1220)"><b>My Skills</b><small>Languages to cloud</small><i class="bar" style="width:45%"></i></a>
+    <a class="mini" href="#journey" style="background:linear-gradient(135deg,#a16207,#241a02)"><b>My Journey</b><small>6 phases</small><i class="bar" style="width:30%"></i></a>
+    <a class="mini" href="#certified" style="background:linear-gradient(135deg,#166534,#06200f)"><b>Certified</b><small>Azure + AWS</small><i class="bar" style="width:85%"></i></a>
+    <a class="mini" href="#contact" style="background:linear-gradient(135deg,#065f46,#04231a)"><b>Let's Talk</b><small>Open to internships</small><i class="bar" style="width:10%"></i></a>
   </div>
 </section>
 
@@ -165,9 +188,9 @@ section.row>p.hint{color:var(--mute);font-size:14px;margin-bottom:22px}
 .sheet .btns{margin-top:22px}
 </style>
 <section class="row" id="originals" style="order:2">
-  <div class="eyebrow">THE ORIGINALS</div>
+  <div class="eyebrow">THE ARCHIVE · 6 BUILDS</div>
   <h2 class="bebas">Things I built, end to end</h2>
-  <p class="hint">Click any poster to open the episode: what it is, what broke, how I fixed it.</p>
+  <p class="hint">Open any file: what it is, what broke, how I fixed it.</p>
   <div class="scroller" id="projRow"></div>
 </section>
 
@@ -184,7 +207,7 @@ section.row>p.hint{color:var(--mute);font-size:14px;margin-bottom:22px}
 @media(max-width:700px){.skillwrap{grid-template-columns:1fr}.cats{flex-direction:row;overflow-x:auto}.cat{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;font-size:24px}.cat small{display:none}.cat.on{border-bottom-color:var(--accent)}}
 </style>
 <section class="row" id="skills" style="order:3">
-  <div class="eyebrow">SKILL UNIVERSE</div>
+  <div class="eyebrow">LOADOUT</div>
   <h2 class="bebas">The toolbox</h2>
   <p class="hint">Only things I list here are things I've used in projects or coursework. Ask me about any of them.</p>
   <div class="skillwrap"><div class="cats" id="cats"></div><div class="pills" id="pills"></div></div>
@@ -194,7 +217,7 @@ section.row>p.hint{color:var(--mute);font-size:14px;margin-bottom:22px}
 <style>
 .seasons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .season{background:#ffffff0f;border:0;padding:8px 18px;border-radius:99px;font-size:13px;font-weight:600;color:var(--mute);transition:all .2s}
-.season.on{background:#fff;color:#000}
+.season.on{background:var(--accent);color:#03130d}
 .epcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;max-width:820px;animation:rise .4s ease both}
 .epcard .n{font-family:'Bebas Neue';font-size:64px;color:#ffffff18;line-height:1}
 .epcard h3{font-size:42px;line-height:1;margin:4px 0 4px}
@@ -204,7 +227,7 @@ section.row>p.hint{color:var(--mute);font-size:14px;margin-bottom:22px}
 </style>
 <section class="row" id="journey" style="order:4">
   <div class="eyebrow">MY JOURNEY</div>
-  <h2 class="bebas">Five seasons so far</h2>
+  <h2 class="bebas">My story</h2>
   <div class="seasons" id="seasons" role="tablist"></div>
   <div class="epcard" id="epcard"></div>
 </section>
@@ -240,7 +263,7 @@ section.row>p.hint{color:var(--mute);font-size:14px;margin-bottom:22px}
 
 <!-- ============ CONTACT ============ -->
 <style>
-#contact{order:6;text-align:center;padding:110px 20px 70px;background:radial-gradient(50% 60% at 50% 0,#e11d4826,transparent 70%)}
+#contact{order:6;text-align:center;padding:110px 20px 70px;background:radial-gradient(50% 60% at 50% 0,#34d39922,transparent 70%)}
 #contact .big{font-size:clamp(54px,12vw,150px);line-height:.9}
 #contact .who2{letter-spacing:.35em;font-size:13px;font-weight:700;margin-top:14px}
 #contact .small{color:var(--mute);font-size:13px;margin-top:6px}
@@ -248,8 +271,8 @@ section.row>p.hint{color:var(--mute);font-size:14px;margin-bottom:22px}
 .foot{color:var(--mute);font-size:12px;margin-top:60px}
 </style>
 <section id="contact">
-  <div class="eyebrow">THE NEXT EPISODE</div>
-  <h2 class="big bebas">To be continued…</h2>
+  <div class="eyebrow">THE NEXT PHASE</div>
+  <h2 class="big bebas glitch" data-text="JOIN THE BUILD">Join the build</h2>
   <div class="who2">AYUSHI DHIMAN</div>
   <div class="small">ayushidhiman07@gmail.com · +91-8266997778</div>
   <div class="btns">
@@ -266,6 +289,72 @@ section.row>p.hint{color:var(--mute);font-size:14px;margin-bottom:22px}
 
 <div id="modal" role="dialog" aria-modal="true" aria-label="Project details"><div class="sheet" id="sheet"></div></div>
 
+
+<!-- ============ GLASS + EFFECTS ============ -->
+<style>
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orbs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;will-change:transform}
+.orbs i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:#10b981;animation:o1 24s ease-in-out infinite alternate}
+.orbs i:nth-child(2){width:38vmax;height:38vmax;right:-10vmax;top:30vh;background:#d4a017;opacity:.28;animation:o2 30s ease-in-out infinite alternate}
+.orbs i:nth-child(3){width:34vmax;height:34vmax;left:25vw;bottom:-14vmax;background:#0ea5a5;opacity:.32;animation:o3 27s ease-in-out infinite alternate}
+@keyframes o1{to{transform:translate(18vw,22vh) scale(1.2)}}
+@keyframes o2{to{transform:translate(-20vw,-18vh) scale(.85)}}
+@keyframes o3{to{transform:translate(14vw,-24vh) scale(1.15)}}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:198;background:radial-gradient(circle,#34d39922,transparent 65%);transition:opacity .3s;opacity:0}
+
+/* glass surfaces */
+nav.solid{background:#07100d99!important;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid #ffffff14}
+.cert,.stat,.epcard,.mini,.pills span,.chips span,.ticker,.cat.on,.season:not(.on){
+  background:linear-gradient(135deg,#ffffff14,#ffffff05)!important;
+  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+  border:1px solid #ffffff1f!important;box-shadow:inset 0 1px 0 #ffffff26,0 10px 30px #00000055}
+.mini{position:relative}
+.mini::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff1c,transparent 50%);pointer-events:none}
+.sheet{background:linear-gradient(160deg,#122019f2,#0a110ef2)!important;backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid #ffffff22!important;box-shadow:0 40px 100px #000c,inset 0 1px 0 #ffffff2a}
+#modal{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#home .poster{background:linear-gradient(160deg,#34d39922,#ffffff08)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid #ffffff26!important;box-shadow:inset 0 1px 0 #ffffff33,0 30px 80px #000a}
+.btn.s{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:#ffffff1c!important;border:1px solid #ffffff26}
+.btn.s.off{opacity:.45}
+
+/* project cards: glossy glass + tilt */
+.poster-card{transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .25s;will-change:transform}
+.poster-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffffff2e,transparent 55%),linear-gradient(180deg,#ffffff12,transparent 40%);opacity:.9}
+.poster-card .stack span{background:#ffffff1a;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cert:hover,.stat:hover,.mini:hover{border-color:#34d39966!important}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:700px){.orbs i{filter:blur(60px)}#glow{display:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}#glow{display:none}}
+</style>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="glow" aria-hidden="true"></div>
+<script>
+(function(){
+  var rm=matchMedia("(prefers-reduced-motion:reduce)").matches, fine=matchMedia("(pointer:fine)").matches;
+  /* cursor spotlight */
+  var g=document.getElementById("glow");
+  if(fine&&!rm){addEventListener("mousemove",function(e){g.style.opacity=1;g.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)"},{passive:true});document.addEventListener("mouseleave",function(){g.style.opacity=0})}
+  /* card tilt + moving highlight */
+  var row=document.getElementById("projRow");
+  row.addEventListener("mousemove",function(e){
+    var c=e.target.closest&&e.target.closest(".poster-card");if(!c)return;
+    var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty("--mx",(x*100)+"%");c.style.setProperty("--my",(y*100)+"%");
+    if(fine&&!rm)c.style.transform="perspective(900px) rotateY("+((x-.5)*14)+"deg) rotateX("+((.5-y)*14)+"deg) scale(1.04)";
+  });
+  row.addEventListener("mouseout",function(e){var c=e.target.closest&&e.target.closest(".poster-card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""});
+  /* scroll reveal */
+  var els=document.querySelectorAll("section.row>*,.cert,.stat,#contact>*");
+  els.forEach(function(n){n.classList.add("rv")});
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.08});
+    els.forEach(function(n,i){n.style.transitionDelay=(i%4)*70+"ms";io.observe(n)});
+  }else{els.forEach(function(n){n.classList.add("in")})}
+})();
+</script>
 <script>
 /* ============================================================
    EDIT ME: replace the empty strings with your real URLs.
@@ -283,7 +372,7 @@ var LINKS = {
 var PHOTO = "";   // e.g. "me.jpg" if you host the page yourself
 
 var PROJECTS = [
- { id:"F01", name:"CineSync", kind:"SMART TICKET BOOKING", grad:"linear-gradient(160deg,#be123c,#1a0710 75%)",
+ { id:"F01", name:"CineSync", kind:"SMART TICKET BOOKING", grad:"linear-gradient(160deg,#0f766e,#04120f 75%)",
    one:"A movie booking platform where two people can never book the same seat.",
    stack:["Flask","MySQL","Socket.IO","JavaScript"], live:"https://cinesync-smart-ticket-booking-syste-nine.vercel.app/", code:"https://github.com/AyushiiDhiman/CineSync-Smart-Ticket-Booking-System",
    build:["Multi-theatre showtimes, a seat map with 'pick best seats', and group booking (1–6 seats) committed as one atomic unit.",
@@ -294,21 +383,21 @@ var PROJECTS = [
          "Built an ACID Lab of 4 MySQL experiments (partial writes, constraints, lost update, durability), each run with and without protection.",
          "Found and fixed a stored XSS bug and client-side price tampering."],
    learn:"Concurrency bugs only show up when you deliberately try to break your own system." },
- { id:"F02", name:"TaskFlow", kind:"REAL-TIME TASK BOARD", grad:"linear-gradient(160deg,#6d28d9,#12081f 75%)",
+ { id:"F02", name:"TaskFlow", kind:"REAL-TIME TASK BOARD", grad:"linear-gradient(160deg,#334155,#080c12 75%)",
    one:"A Jira-style board that syncs live between users.",
    stack:["React","Node.js","MongoDB","Socket.IO"], live:"", code:"https://github.com/AyushiiDhiman/TaskFlow",
    build:["Drag-and-drop tickets across Backlog, In Progress, In Review and Done.",
           "Real-time sync and live user presence using board-scoped Socket.IO rooms."],
    hard:["Two people editing the same ticket: used optimistic concurrency. The client sends an expectedUpdatedAt value, and if it's stale the API returns HTTP 409 instead of silently overwriting data."],
    learn:"Real-time features create concurrency problems that CRUD apps never see." },
- { id:"F03", name:"Spendlytics", kind:"AI EXPENSE MANAGER", grad:"linear-gradient(160deg,#0e7490,#06161c 75%)",
+ { id:"F03", name:"Spendlytics", kind:"AI EXPENSE MANAGER", grad:"linear-gradient(160deg,#166534,#04130a 75%)",
    one:"An expense tracker that suggests categories and explains your spending.",
    stack:["React","Node.js","MongoDB","OpenAI API"], live:"https://spendlytics-alpha.vercel.app/", code:"https://github.com/AyushiiDhiman/Spendlytics",
    build:["JWT authentication, a modular REST API, and Recharts dashboards (monthly and category-wise). Deployed on Vercel.",
           "OpenAI API integration to suggest expense categories and generate spending insights."],
    hard:["The AI can fail or be unavailable, so I added rule-based fallbacks. The app keeps working without the API."],
    learn:"Treat an AI call like any unreliable network dependency: design the failure path first." },
- { id:"F04", name:"Velvets", kind:"MOOD-BASED DISCOVERY", grad:"linear-gradient(160deg,#b45309,#1f1005 75%)",
+ { id:"F04", name:"Velvets", kind:"MOOD-BASED DISCOVERY", grad:"linear-gradient(160deg,#a16207,#150f02 75%)",
    one:"Pick a mood, get music and books to match.",
    stack:["React","Node.js","MongoDB","JWT"], live:"https://velvets-ten.vercel.app", code:"https://github.com/AyushiiDhiman/Velvets",
    build:["6 mood playlists with YouTube playback and 60+ curated books.",
@@ -316,7 +405,7 @@ var PROJECTS = [
           "Recommendations based on each user's likes and saves. Deployed on Vercel."],
    hard:["Turning likes and saves into useful recommendations with a simple, explainable approach."],
    learn:"A small product with real user state (auth, saves, likes) teaches more than a static demo." },
- { id:"F05", name:"Prompt-Master", kind:"NLP EXPERIMENT", grad:"linear-gradient(160deg,#15803d,#06180d 75%)",
+ { id:"F05", name:"Prompt-Master", kind:"NLP EXPERIMENT", grad:"linear-gradient(160deg,#065f46,#03130e 75%)",
    one:"Classifies a prompt as good or weak, then rewrites weak ones.",
    stack:["PyTorch","Hugging Face","Gradio"], live:"", code:"https://github.com/AyushiiDhiman/Prompt-Master",
    build:["Fine-tuned DistilBERT to classify prompts as good or weak, and BART to rewrite weak prompts into more detailed ones.",
@@ -324,7 +413,7 @@ var PROJECTS = [
    hard:["Honest scope: trained on a 30-pair dataset, so this is a proof of concept, not a production model.",
          "Next step: a larger dataset, a train/validation split, and proper metrics."],
    learn:"Small data can show a pipeline works. It can't show the model generalizes." },
- { id:"F06", name:"Rail-Master", kind:"PLATFORM ALLOCATION", grad:"linear-gradient(160deg,#475569,#0b1018 75%)",
+ { id:"F06", name:"Rail-Master", kind:"PLATFORM ALLOCATION", grad:"linear-gradient(160deg,#3f3f46,#0a0a0c 75%)",
    one:"A train platform allocation system with a C++ core and a web dashboard.",
    stack:["C++","HTML","CSS","JavaScript"], live:"https://ayushiidhiman.github.io/Rail-Master--A-platform-Allocation-System/", code:"https://github.com/AyushiiDhiman/Rail-Master--A-platform-Allocation-System",
    build:["Core allocation logic written in C++.","A frontend dashboard built with HTML, CSS and JavaScript."],
@@ -343,12 +432,12 @@ var SKILLS = {
 var SUB = {"Languages":"The foundation","Frontend":"What users touch","Backend & DB":"Where the logic lives","AI / ML":"Models and APIs","Cloud & Tools":"Ship it","Core CS":"The fundamentals"};
 
 var SEASONS = [
- {t:"The Beginning",when:"2024",h:"Starting out",p:"Began B.Tech in Computer Science and Engineering (AI & ML) at Graphic Era (Deemed to be University), Dehradun.",li:["Core subjects: DSA, OOP, DBMS, Operating Systems, Computer Networks","Started solving problems on LeetCode"]},
- {t:"Enter AI/ML",when:"NOV 2025 – JAN 2026",h:"C++ & AI/ML Intern",p:"Internship at Cognifyz Technologies (remote).",li:["C++ mini projects using STL containers and object-oriented design","ML pipelines on provided datasets: preprocessing, feature engineering and evaluation of Linear and Logistic Regression models"]},
- {t:"Learning to Build",when:"2025 – 2026",h:"Projects, one by one",p:"Moved from exercises to full applications with auth, databases, real-time features and deployment.",li:["Velvets, Spendlytics and TaskFlow on the MERN-style stack","Learned what breaks when real users and concurrency show up"]},
- {t:"Building Real Products",when:"2026",h:"Depth over breadth",p:"CineSync pushed me into database transactions, locking and deadlock avoidance. Prompt-Master was my first fine-tuning experiment.",li:["Atomic group bookings with row-level locking","An ACID Lab to prove each protection actually matters","Security fixes: stored XSS and price tampering"]},
- {t:"Open Source",when:"APR – AUG 2026",h:"Contributing",p:"Contributor in GirlScript Summer of Code (GSSoC'26) and Social Summer of Code (SSoC'26).",li:["Working in other people's codebases, reading issues, opening pull requests"]},
- {t:"What's Next",when:"NOW",h:"Next episode",p:"Looking for an internship where I can ship real features. I'm also learning mobile development to go along with my web work.",li:["Strengthening UI/UX and responsive design","Building a first mobile app"]}
+ {t:"Rock, Paper, Scissors",when:"2024",h:"It started small",p:"My first-year projects were simple: Rock Paper Scissors, small games and command-line tools. I even built a grocery management system that ran entirely in the shell. I joined B.Tech CSE at Graphic Era with one goal: to build things that solve real problems.",li:["Learned the foundations: DSA, OOP, DBMS, Operating Systems and Networks"]},
+ {t:"First Real Apps",when:"2025 – 2026",h:"From the shell to the web",p:"Slowly, the small programs grew into full-stack web apps.",li:["Velvets: a mood-based music and book app","TaskFlow: a real-time task board","Spendlytics: an expense tracker with AI insights"]},
+ {t:"First Internship",when:"NOV 2025 – JAN 2026",h:"Learning on real work",p:"At Cognifyz Technologies, I built C++ projects and machine learning pipelines on real datasets.",li:[]},
+ {t:"When Things Break",when:"2026",h:"The hard part of engineering",p:"CineSync taught me that making a feature work is only half the job. The other half is what happens when two people use it at the same time. So I built it so a seat can never be booked twice.",li:["Row-level locking and atomic group bookings","Found and fixed my own security bugs"]},
+ {t:"Open Source and Research",when:"2026",h:"Learning beyond my own code",p:"I joined GSSoC'26 and SSoC'26 to work in real codebases, and I started a computer vision research paper that I plan to finish in the next 2–3 months.",li:[]},
+ {t:"What's Next",when:"NOW",h:"Building the engineer I want to become",p:"I want to solve real problems, with real users, in a team that helps me grow. I'm looking for an internship where I can build, learn and ship.",li:[]}
 ];
 
 /* ---------- helpers ---------- */
@@ -358,7 +447,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function setLink(id,url){var a=$(id);if(!a)return;if(url){a.href=url;a.target="_blank";a.rel="noopener";a.classList.remove("off")}else{a.removeAttribute("href");a.classList.add("off")}}
 
 /* ---------- links ---------- */
-setLink("#lnLinkedin",LINKS.linkedin);setLink("#lnGithub",LINKS.github);setLink("#lnLeet",LINKS.leetcode);setLink("#lnInsta",LINKS.instagram);setLink("#lnPin",LINKS.pinterest);setLink("#resumeBtn",LINKS.resume);
+setLink("#lnLinkedin",LINKS.linkedin);setLink("#lnGithub",LINKS.github);setLink("#lnLeet",LINKS.leetcode);setLink("#lnInsta",LINKS.instagram);setLink("#lnPin",LINKS.pinterest);
 $("#lnEmail").href="mailto:ayushidhiman07@gmail.com";
 if(PHOTO){var po=$("#home .poster");po.innerHTML='<img alt="Ayushi Dhiman" src="'+esc(PHOTO)+'" style="width:100%;height:100%;object-fit:cover">'}
 
@@ -377,8 +466,8 @@ function openProject(i){
   var btns='<div class="btns">'+
     '<a class="btn p'+(p.live?'':' off')+'" '+(p.live?'href="'+esc(p.live)+'" target="_blank" rel="noopener"':'')+'>▶ Live demo</a>'+
     '<a class="btn s'+(p.code?'':' off')+'" '+(p.code?'href="'+esc(p.code)+'" target="_blank" rel="noopener"':'')+'>GitHub ↗</a></div>';
-  $("#sheet").innerHTML='<div class="top" style="background:'+p.grad+'"><button class="x" aria-label="Close">×</button><div class="kind" style="font-size:11px;letter-spacing:.25em;font-weight:700;color:#ffffffb8">EPISODE '+p.id.slice(1)+' · '+p.kind+'</div><h3 class="bebas">'+esc(p.name)+'</h3></div>'+
-   '<div class="body"><h4>THE PLOT</h4><p>'+esc(p.one)+'</p><div class="stack" style="margin-top:10px">'+p.stack.map(function(s){return '<span style="background:#ffffff10">'+esc(s)+'</span>'}).join("")+'</div>'+
+  $("#sheet").innerHTML='<div class="top" style="background:'+p.grad+'"><button class="x" aria-label="Close">×</button><div class="kind" style="font-size:11px;letter-spacing:.25em;font-weight:700;color:#ffffffb8">FILE '+p.id.slice(1)+' · '+p.kind+'</div><h3 class="bebas">'+esc(p.name)+'</h3></div>'+
+   '<div class="body"><h4>SUMMARY</h4><p>'+esc(p.one)+'</p><div class="stack" style="margin-top:10px">'+p.stack.map(function(s){return '<span style="background:#ffffff10">'+esc(s)+'</span>'}).join("")+'</div>'+
    '<h4>WHAT I BUILT</h4>'+ul(p.build)+'<h4>THE HARD PART</h4>'+ul(p.hard)+'<h4>WHAT I LEARNED</h4><p>'+esc(p.learn)+'</p>'+btns+'</div>';
   $("#modal").classList.add("on");document.body.style.overflow="hidden";
   $("#sheet .x").onclick=closeModal;$("#sheet .x").focus();
@@ -386,6 +475,25 @@ function openProject(i){
 function closeModal(){$("#modal").classList.remove("on");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $("#modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#modal").classList.contains("on"))closeModal()});
+
+
+/* ---------- resume view ---------- */
+var RESUME='<div class="top" style="background:linear-gradient(160deg,#0f766e,#04120f 75%);height:150px"><button class="x" aria-label="Close">×</button><div class="kind" style="font-size:11px;letter-spacing:.25em;font-weight:700;color:#ffffffb8">RESUME</div><h3 class="bebas">Ayushi Dhiman</h3></div><div class="body">'+
+'<p style="font-size:13px;color:var(--mute)">Dehradun, India · +91-8266997778 · ayushidhiman07@gmail.com</p>'+
+'<h4>EDUCATION</h4><p><b>Graphic Era (Deemed to be University), Dehradun</b><br>B.Tech in Computer Science and Engineering (AI &amp; ML) · CGPA 7.8/10 · 2024 – 2028 (expected)</p>'+
+'<h4>TECHNICAL SKILLS</h4><ul><li><b>Languages:</b> C, C++, Python, JavaScript, SQL</li><li><b>Backend &amp; databases:</b> Node.js, Express.js, Flask, REST APIs, JWT, Socket.IO, MySQL, MongoDB</li><li><b>Frontend:</b> React.js, HTML, CSS</li><li><b>AI/ML:</b> PyTorch, Hugging Face Transformers, scikit-learn, OpenAI API</li><li><b>Cloud &amp; tools:</b> AWS, Microsoft Azure, Git, GitHub, Vercel</li><li><b>Core CS:</b> DSA, OOP, DBMS (transactions, ACID, locking), Operating Systems (synchronization, deadlocks), Computer Networks</li></ul>'+
+'<h4>PROJECTS</h4><ul><li><b>CineSync</b> (Flask, MySQL, Socket.IO): movie booking with atomic group bookings, row-level locking in sorted-ID order, semaphore-capped concurrency, scheduler for expired holds, transactional Razorpay test-mode payments, ACID Lab, XSS and price-tampering fixes.</li><li><b>TaskFlow</b> (React, Node.js, MongoDB, Socket.IO): Jira-style board with real-time sync, live presence and optimistic concurrency (HTTP 409 on stale updates).</li><li><b>Spendlytics</b> (React, Node.js, MongoDB, OpenAI API): JWT auth, modular REST API, Recharts dashboards, AI categories and insights with rule-based fallbacks. Deployed on Vercel.</li><li><b>Velvets</b> (React, Node.js, MongoDB, JWT): mood-based music and book discovery with playlists, saved libraries, likes and recommendations. Deployed on Vercel.</li></ul>'+
+'<h4>EXPERIENCE</h4><p><b>C++ &amp; AI/ML Intern, Cognifyz Technologies</b> (remote) · Nov 2025 – Jan 2026</p><ul><li>C++ mini projects using STL containers and object-oriented design.</li><li>ML pipelines: preprocessing, feature engineering and evaluation of Linear and Logistic Regression models.</li></ul>'+
+'<h4>OPEN SOURCE</h4><ul><li>GirlScript Summer of Code (GSSoC\'26) · Apr – Aug 2026</li><li>Social Summer of Code (SSoC\'26) · Apr – Aug 2026</li></ul>'+
+'<h4>CODING PROFILE &amp; CERTIFICATIONS</h4><ul><li>LeetCode: 230+ problems solved (100+ Medium); 100 Days Badge 2026</li><li>Microsoft Azure Fundamentals; AWS Well-Architected Proficient; AWS AI Practitioner Learning Plan</li></ul></div>';
+function openResume(e){
+  if(e)e.preventDefault();
+  if(LINKS.resume){window.open(LINKS.resume,"_blank");return}
+  lastFocus=document.activeElement;$("#sheet").innerHTML=RESUME;
+  $("#modal").classList.add("on");document.body.style.overflow="hidden";
+  $("#sheet .x").onclick=closeModal;$("#sheet .x").focus();
+}
+$("#resumeBtn").addEventListener("click",openResume);
 
 /* ---------- skills ---------- */
 var cats=$("#cats"),pills=$("#pills");
@@ -401,20 +509,20 @@ showSkills(Object.keys(SKILLS)[0]);
 var sBar=$("#seasons");
 function showSeason(i){
   var s=SEASONS[i];[].forEach.call(sBar.children,function(c,j){c.classList.toggle("on",i===j);c.setAttribute("aria-selected",i===j)});
-  $("#epcard").innerHTML='<div class="n">S'+String(i+1).padStart(2,"0")+'</div><h3 class="bebas">'+esc(s.h)+'</h3><div class="when">'+esc(s.when)+'</div><p>'+esc(s.p)+'</p><ul>'+s.li.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>';
+  $("#epcard").innerHTML='<div class="n">S'+String(i+1).padStart(2,"0")+'</div><h3 class="bebas">'+esc(s.h)+'</h3><div class="when">'+esc(s.when)+'</div><p>'+esc(s.p)+'</p>'+(s.li.length?'<ul>'+s.li.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':'');
 }
 SEASONS.forEach(function(s,i){var b=el("button","season","S"+(i+1)+" · "+esc(s.t));b.setAttribute("role","tab");b.onclick=function(){showSeason(i)};sBar.appendChild(b)});
 showSeason(0);
 
 /* ---------- profile picker ---------- */
 var PROFILE={
- recruiter:{name:"Recruiter",order:{certified:1,skills:2,originals:3,journey:4,explore:5},lead:"B.Tech CSE (AI & ML) student, CGPA 7.8. Built 6 projects, 230+ LeetCode problems, Azure and AWS certified, GSSoC'26 and SSoC'26 contributor. Open to internships.",go:"#certified"},
- developer:{name:"Developer",order:{originals:1,skills:2,journey:3,certified:4,explore:5},lead:"I build web apps that hold up under pressure: double-booking-proof seat maps, real-time boards and AI features with fallbacks that keep working when the API doesn't.",go:"#originals"},
- creative:{name:"Creative",order:{journey:1,originals:2,skills:3,certified:4,explore:5},lead:"I like turning ideas into things people can click: a mood-based music and book app, a live task board, a movie booking flow. Here is the story behind them.",go:"#journey"}
+ recruiter:{name:"Recruiter",order:{certified:1,skills:2,originals:3,journey:4,explore:5},lead:"I’m a B.Tech CSE (AI & ML) student at Graphic Era University, Dehradun, passionate about building meaningful and practical tech solutions.",go:"#certified"},
+ developer:{name:"Developer",order:{originals:1,skills:2,journey:3,certified:4,explore:5},lead:"I’m a B.Tech CSE (AI & ML) student at Graphic Era University, Dehradun, passionate about building meaningful and practical tech solutions.",go:"#originals"},
+ creative:{name:"Creative",order:{journey:1,originals:2,skills:3,certified:4,explore:5},lead:"I’m a B.Tech CSE (AI & ML) student at Graphic Era University, Dehradun, passionate about building meaningful and practical tech solutions.",go:"#journey"}
 };
 function applyProfile(key,jump){
   var p=PROFILE[key]||PROFILE.developer;
-  $("#who").textContent="Profile: "+p.name;$("#lead").textContent=p.lead;
+  $("#who").textContent="Timeline: "+p.name;$("#lead").textContent=p.lead;
   Object.keys(p.order).forEach(function(id){var s=document.getElementById(id);if(s)s.style.order=p.order[id]});
   try{sessionStorage.setItem("ad_profile",key)}catch(e){}
   $("#intro").classList.add("gone");document.body.style.overflow="";
@@ -422,6 +530,7 @@ function applyProfile(key,jump){
 }
 [].forEach.call(document.querySelectorAll(".profile"),function(b){b.onclick=function(){applyProfile(b.dataset.p,true)}});
 $("#skip").onclick=function(){applyProfile("developer",false)};
+(function(){var L=["> scanning timelines...","> 6 projects found","> loading ayushi.exe"],b=document.getElementById("boot"),i=0;function n(){if(i<L.length){b.innerHTML+=L[i++]+"<br>";setTimeout(n,450)}}setTimeout(n,300)})();
 document.body.style.overflow="hidden";
 var saved=null;try{saved=sessionStorage.getItem("ad_profile")}catch(e){}
 if(saved&&PROFILE[saved]){applyProfile(saved,false)}
