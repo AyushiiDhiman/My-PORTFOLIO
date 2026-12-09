@@ -1,892 +1,434 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Ayushi Dhiman — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayushi Dhiman | The Series</title>
+<meta name="claude:search" content="A dark, cinematic streaming-style developer portfolio for Ayushi Dhiman, a B.Tech CSE (AI and ML) student. Visitors pick a profile (Recruiter, Developer, Creative), then browse projects as episode cards, skills, a season-by-season journey and certifications. Looks like a streaming app home screen; also called a Netflix-style portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --cherry: #C8003B;
-    --hotpink: #FF2D78;
-    --blush: #FF6BA8;
-    --rose: #FF9DC3;
-    --soft: #FFD6E8;
-    --bg: #0A0006;
-    --surface: #130010;
-    --card: #1C0018;
-    --border: rgba(255,45,120,0.18);
-    --text: #F5E8EF;
-    --muted: #C9A8BB;
-    --grad: linear-gradient(135deg, #C8003B 0%, #FF2D78 50%, #FF6BA8 100%);
-    --grad-subtle: linear-gradient(135deg, rgba(200,0,59,0.15) 0%, rgba(255,45,120,0.10) 100%);
-  }
-
-  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    line-height: 1.65;
-    overflow-x: hidden;
-  }
-
-
-  body::before {
-    content: '';
-    position: fixed; inset:0; pointer-events:none; z-index:0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    opacity: 0.5;
-  }
-
-
-  nav {
-    position: fixed; top:0; left:0; right:0; z-index:100;
-    display:flex; justify-content:space-between; align-items:center;
-    padding: 1.1rem 3rem;
-    backdrop-filter: blur(18px);
-    background: rgba(10,0,6,0.7);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800; font-size: 1.25rem;
-    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .nav-links { display:flex; gap:2.2rem; list-style:none; }
-  .nav-links a {
-    color: var(--muted); text-decoration:none;
-    font-size:0.85rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase;
-    transition: color 0.25s;
-  }
-  .nav-links a:hover { color: var(--blush); }
-
-
-  #hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr; max-width: 900px; margin: 0 auto;
-    align-items: center;
-    padding: 8rem 3rem 5rem;
-    position: relative;
-    overflow: hidden;
-  }
-
- 
-  #hero::before {
-    content:'';
-    position:absolute; width:700px; height:700px;
-    background: radial-gradient(circle, rgba(200,0,59,0.25) 0%, transparent 70%);
-    top: -100px; left: -150px; pointer-events:none;
-  }
-  #hero::after {
-    content:'';
-    position:absolute; width:500px; height:500px;
-    background: radial-gradient(circle, rgba(255,45,120,0.18) 0%, transparent 70%);
-    bottom: -100px; right: 50px; pointer-events:none;
-  }
-
-  .hero-text { position:relative; z-index:2; }
-  .hero-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size:0.78rem; color: var(--blush);
-    letter-spacing:0.15em; text-transform:uppercase;
-    margin-bottom: 1rem;
-  }
-  .hero-eyebrow span {
-    display: inline-block;
-    background: var(--grad-subtle);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0.25rem 1rem;
-  }
-  .hero-name {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(3.2rem, 6vw, 5.5rem);
-    font-weight: 800;
-    line-height: 1.0;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.4rem;
-  }
-  .hero-name .gradient-word {
-    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .hero-tagline {
-    font-size: 1.15rem; color: var(--muted);
-    max-width: 480px; margin-bottom: 2.2rem; font-weight:300;
-  }
-  .hero-tagline strong { color: var(--rose); font-weight:500; }
-
-  .btn-group { display:flex; gap:1rem; flex-wrap:wrap; }
-  .btn-primary {
-    padding: 0.85rem 2.2rem;
-    background: var(--grad);
-    border: none; border-radius: 999px;
-    color: #fff; font-family:'DM Sans',sans-serif;
-    font-weight:600; font-size:0.9rem;
-    cursor:pointer; text-decoration:none;
-    transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 0 30px rgba(255,45,120,0.4);
-  }
-  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 40px rgba(255,45,120,0.55); }
-  .btn-outline {
-    padding: 0.85rem 2.2rem;
-    background: transparent;
-    border: 1.5px solid var(--hotpink);
-    border-radius: 999px;
-    color: var(--hotpink); font-family:'DM Sans',sans-serif;
-    font-weight:600; font-size:0.9rem;
-    cursor:pointer; text-decoration:none;
-    transition: all 0.2s;
-  }
-  .btn-outline:hover { background: rgba(255,45,120,0.1); transform:translateY(-2px); }
-
- 
-  .hero-socials { display:flex; gap:1rem; margin-top:2.2rem; flex-wrap:wrap; }
-  .social-chip {
-    display:flex; align-items:center; gap:0.45rem;
-    padding: 0.4rem 1rem;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--muted); text-decoration:none;
-    font-size:0.78rem; font-family:'JetBrains Mono',monospace;
-    transition: all 0.2s;
-  }
-  .social-chip:hover { border-color: var(--hotpink); color: var(--blush); background: rgba(255,45,120,0.08); }
-  .social-chip svg { width:14px; height:14px; }
-
-
-  .hero-photo { display:flex; justify-content:center; align-items:center; position:relative; z-index:2; }
-  .photo-frame {
-    position:relative; width:300px; height:450px;
-  }
-  .photo-ring {
-    position:absolute; inset:-3px;
-    background: var(--grad); border-radius:18px;
-    z-index:0;
-  }
-  .photo-inner {
-    position:absolute; inset:3px;
-    border-radius:14px;
-    overflow:hidden; z-index:1;
-  }
-  .photo-inner img { width:100%; height:100%; object-fit:cover; object-position:center center; }
-  .photo-badge {
-    position:absolute; bottom:-18px; right:-18px;
-    background: var(--grad); border-radius:50%;
-    width:90px; height:90px;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    font-family:'Syne',sans-serif; font-weight:800;
-    font-size:1.4rem; color:#fff; z-index:2;
-    box-shadow: 0 0 30px rgba(255,45,120,0.5);
-    animation: pulse 2.5s ease-in-out infinite;
-  }
-  .photo-badge span { font-size:0.52rem; font-family:'JetBrains Mono',monospace; font-weight:400; letter-spacing:0.1em; }
-  @keyframes pulse {
-    0%,100% { box-shadow: 0 0 30px rgba(255,45,120,0.5); }
-    50% { box-shadow: 0 0 50px rgba(255,45,120,0.8); }
-  }
-  .glow-orb-hero {
-    position:absolute; width:200px; height:200px;
-    background: radial-gradient(circle, rgba(255,45,120,0.35) 0%, transparent 70%);
-    top:50%; left:50%; transform:translate(-50%,-50%);
-    pointer-events:none; z-index:0;
-  }
-
-
-  .stats-band {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 2rem 3rem;
-    display:flex; justify-content:center; gap:4rem;
-    position:relative; z-index:1;
-    flex-wrap:wrap;
-  }
-  .stat { text-align:center; }
-  .stat-num {
-    font-family:'Syne',sans-serif; font-weight:800; font-size:2rem;
-    background: var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-  }
-  .stat-label { font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; }
-
- 
-  section { padding: 6rem 3rem; position:relative; z-index:1; }
-  .section-eyebrow {
-    font-family:'JetBrains Mono',monospace; font-size:0.72rem;
-    color:var(--hotpink); text-transform:uppercase; letter-spacing:0.18em;
-    margin-bottom:0.6rem;
-  }
-  .section-title {
-    font-family:'Syne',sans-serif; font-weight:800;
-    font-size: clamp(2rem,4vw,3rem); line-height:1.1;
-    margin-bottom: 3rem;
-  }
-  .section-title .accent {
-    background: var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-  }
-  .section-divider {
-    width:60px; height:3px;
-    background: var(--grad); border-radius:2px;
-    margin-bottom:1.5rem;
-  }
-  .container { max-width:1100px; margin:0 auto; }
-
- 
-  #about .about-grid {
-    display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;
-  }
-  .about-text p { color:var(--muted); margin-bottom:1.1rem; font-size:1.02rem; }
-  .about-text p strong { color:var(--rose); }
-  .about-highlights { display:flex; flex-direction:column; gap:1.2rem; }
-  .highlight-item {
-    display:flex; align-items:flex-start; gap:1rem;
-    background: var(--card); border:1px solid var(--border);
-    border-radius:14px; padding:1.2rem 1.4rem;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .highlight-item:hover { border-color:var(--hotpink); transform:translateX(4px); }
-  .highlight-icon {
-    width:40px; height:40px; border-radius:10px;
-    background: var(--grad-subtle); border:1px solid var(--border);
-    display:flex; align-items:center; justify-content:center;
-    font-size:1.1rem; flex-shrink:0;
-  }
-  .highlight-item h4 { font-family:'Syne',sans-serif; font-size:0.95rem; margin-bottom:0.2rem; }
-  .highlight-item p { color:var(--muted); font-size:0.83rem; margin:0; }
-
- 
-  #skills { background: var(--surface); }
-  .skills-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:1.6rem; }
-  .skill-card {
-    background: var(--card); border:1px solid var(--border);
-    border-radius:16px; padding:1.5rem;
-    transition: all 0.25s;
-  }
-  .skill-card:hover { border-color:var(--hotpink); transform:translateY(-3px); box-shadow:0 8px 30px rgba(255,45,120,0.15); }
-  .skill-card-header {
-    display:flex; align-items:center; gap:0.8rem; margin-bottom:1rem;
-  }
-  .skill-icon {
-    width:38px; height:38px; border-radius:10px;
-    background: var(--grad); display:flex; align-items:center; justify-content:center;
-    font-size:1.05rem;
-  }
-  .skill-card h3 { font-family:'Syne',sans-serif; font-size:1rem; }
-  .skill-tags { display:flex; flex-wrap:wrap; gap:0.5rem; }
-  .skill-tag {
-    padding:0.28rem 0.75rem;
-    background: rgba(255,45,120,0.08);
-    border:1px solid rgba(255,45,120,0.2);
-    border-radius:999px; font-size:0.75rem;
-    color:var(--rose); font-family:'JetBrains Mono',monospace;
-  }
-
-
-  .timeline { position:relative; padding-left:2rem; }
-  .timeline::before {
-    content:''; position:absolute; left:0; top:8px; bottom:8px;
-    width:2px; background: linear-gradient(to bottom, var(--cherry), var(--hotpink), transparent);
-  }
-  .timeline-item { position:relative; margin-bottom:2.5rem; }
-  .timeline-dot {
-    position:absolute; left:-2.42rem; top:6px;
-    width:14px; height:14px; border-radius:50%;
-    background: var(--grad); box-shadow:0 0 12px rgba(255,45,120,0.6);
-  }
-  .timeline-card {
-    background: var(--card); border:1px solid var(--border);
-    border-radius:16px; padding:1.6rem 1.8rem;
-    transition: border-color 0.2s;
-  }
-  .timeline-card:hover { border-color:var(--hotpink); }
-  .timeline-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; flex-wrap:wrap; gap:0.5rem; }
-  .timeline-role { font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; }
-  .timeline-date {
-    font-family:'JetBrains Mono',monospace; font-size:0.72rem;
-    color:var(--hotpink); background:rgba(255,45,120,0.1);
-    padding:0.2rem 0.7rem; border-radius:999px;
-    border:1px solid rgba(255,45,120,0.25);
-  }
-  .timeline-company { color:var(--blush); font-size:0.9rem; margin-bottom:0.8rem; font-weight:500; }
-  .timeline-bullets { list-style:none; }
-  .timeline-bullets li {
-    color:var(--muted); font-size:0.88rem; margin-bottom:0.5rem;
-    padding-left:1.2rem; position:relative;
-  }
-  .timeline-bullets li::before {
-    content:'→'; position:absolute; left:0;
-    color:var(--hotpink); font-size:0.75rem;
-  }
-
- 
-  #projects { background: var(--surface); }
-  .projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1.8rem; }
-  .project-card {
-    background: var(--card); border:1px solid var(--border);
-    border-radius:20px; padding:1.8rem; display:flex; flex-direction:column;
-    transition: all 0.25s; position:relative; overflow:hidden;
-  }
-  .project-card::before {
-    content:''; position:absolute; top:0; left:0; right:0; height:2px;
-    background: var(--grad); transform:scaleX(0); transform-origin:left;
-    transition: transform 0.3s;
-  }
-  .project-card:hover::before { transform:scaleX(1); }
-  .project-card:hover { border-color:rgba(255,45,120,0.4); transform:translateY(-4px); box-shadow:0 12px 40px rgba(200,0,59,0.2); }
-  .project-num {
-    font-family:'JetBrains Mono',monospace; font-size:0.7rem;
-    color:var(--hotpink); margin-bottom:0.8rem;
-    opacity:0.6;
-  }
-  .project-card h3 { font-family:'Syne',sans-serif; font-size:1.2rem; margin-bottom:0.7rem; }
-  .project-desc { color:var(--muted); font-size:0.87rem; margin-bottom:1.2rem; flex-grow:1; }
-  .project-stack { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.4rem; }
-  .stack-tag {
-    padding:0.22rem 0.65rem;
-    background:rgba(200,0,59,0.12); border:1px solid rgba(200,0,59,0.3);
-    border-radius:999px; font-size:0.72rem;
-    color:var(--blush); font-family:'JetBrains Mono',monospace;
-  }
-  .project-link {
-    display:inline-flex; align-items:center; gap:0.4rem;
-    color:var(--hotpink); font-size:0.83rem; text-decoration:none;
-    font-weight:600; transition:gap 0.2s;
-  }
-  .project-link:hover { gap:0.7rem; }
-
-
-  .certs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.4rem; }
-  .cert-card {
-    background: var(--card); border:1px solid var(--border);
-    border-radius:16px; padding:1.4rem 1.6rem;
-    display:flex; align-items:center; gap:1rem;
-    transition: all 0.2s;
-  }
-  .cert-card:hover { border-color:var(--hotpink); transform:translateY(-2px); box-shadow:0 6px 24px rgba(255,45,120,0.12); }
-  .cert-icon {
-    width:44px; height:44px; border-radius:12px;
-    background: var(--grad); display:flex; align-items:center; justify-content:center;
-    font-size:1.3rem; flex-shrink:0;
-  }
-  .cert-card h4 { font-family:'Syne',sans-serif; font-size:0.9rem; margin-bottom:0.15rem; }
-  .cert-card p { color:var(--muted); font-size:0.78rem; }
-
- 
-  #contact {
-    background: var(--bg);
-    text-align:center;
-  }
-  .contact-wrapper {
-    max-width:640px; margin:0 auto;
-  }
-  .contact-wrapper p { color:var(--muted); margin-bottom:2.5rem; font-size:1.05rem; }
-  .contact-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; margin-top:2rem; }
-  .contact-item {
-    display:flex; align-items:center; gap:0.6rem;
-    padding:0.7rem 1.4rem;
-    background:var(--card); border:1px solid var(--border);
-    border-radius:12px; text-decoration:none; color:var(--text);
-    font-size:0.85rem; transition:all 0.2s;
-  }
-  .contact-item:hover { border-color:var(--hotpink); color:var(--blush); background:rgba(255,45,120,0.06); }
-  .contact-icon { font-size:1rem; }
-
- 
-  footer {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    text-align:center; padding:2rem;
-    color:var(--muted); font-size:0.8rem;
-  }
-  footer span { color:var(--hotpink); }
-
- 
-  .fade-in {
-    opacity:0; transform:translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .fade-in.visible { opacity:1; transform:none; }
-
-
-  @media(max-width:780px){
-    nav { padding:1rem 1.5rem; }
-    .nav-links { display:none; }
-    #hero { grid-template-columns:1fr; padding:7rem 1.5rem 3rem; gap:3rem; }
-    .hero-photo { order:-1; }
-    .photo-frame { width:220px; height:330px; }
-    section { padding:4rem 1.5rem; }
-    #about .about-grid { grid-template-columns:1fr; }
-    .stats-band { gap:2rem; padding:1.5rem; }
-  }
+:root{--bg:#0a0a0f;--panel:#14141c;--line:#262633;--text:#f2f2f5;--mute:#9a9aaa;--accent:#e11d48;--accent2:#f59e0b;--r:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.bebas{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;font-weight:400}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-
-<nav>
-  <div class="nav-logo">Ayushi Dhiman</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#certifications">Certs</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-
-<section id="hero">
-  <div class="hero-text fade-in">
-    <div class="hero-eyebrow"><span>✦ Engineering Student · AI & Full Stack Developer · DSA  · Research Reviewer </span></div>
-    <h1 class="hero-name">
-      Hi, I'm<br/>
-      <span class="gradient-word">Ayushi</span><br/>
-      Dhiman
-    </h1>
-    <p class="hero-tagline">
-      An <strong>aspiring Software Engineer</strong> and AI enthusiast — building full-stack solutions, exploring Machine Learning, and sharpening DSA skills.
-    </p>
-    <div class="btn-group">
-      <a href="mailto:ayushidhiman07@gmail.com" class="btn-primary">Get in Touch →</a>
-      <a href="https://github.com/AyushiiDhiman" target="_blank" class="btn-outline">View GitHub</a>
+<!-- ============ INTRO + PROFILE PICKER ============ -->
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s,visibility .6s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .title{font-size:clamp(64px,16vw,170px);line-height:.9;animation:rise 1.2s ease both}
+#intro .sub{color:var(--accent);letter-spacing:.5em;font-size:12px;font-weight:700;margin-top:10px;animation:rise 1.2s .3s ease both}
+#picker{display:none;flex-direction:column;align-items:center}
+#picker.on{display:flex;animation:rise .7s ease both}
+#picker h2{font-size:clamp(34px,6vw,56px);margin-bottom:28px}
+.profiles{display:flex;gap:clamp(14px,3vw,34px);flex-wrap:wrap;justify-content:center}
+.profile{background:none;border:0;width:140px;text-align:center}
+.profile .av{width:140px;height:140px;border-radius:12px;display:grid;place-items:center;font-family:'Bebas Neue';font-size:64px;border:3px solid transparent;transition:transform .2s,border-color .2s}
+.profile:hover .av,.profile:focus-visible .av{transform:scale(1.08);border-color:#fff}
+.profile b{display:block;margin-top:12px;font-size:17px;color:var(--mute)}
+.profile:hover b{color:#fff}
+.profile small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.skip{margin-top:34px;background:none;border:1px solid var(--line);padding:8px 18px;border-radius:6px;color:var(--mute);font-size:13px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.profile,.profile .av{width:104px}.profile .av{height:104px;font-size:48px}}
+</style>
+<div id="intro" role="dialog" aria-label="Choose a profile">
+  <div id="splash"><div class="title bebas">AYUSHI</div><div class="sub">THE SERIES</div></div>
+  <div id="picker">
+    <h2>Who's watching?</h2>
+    <div class="profiles">
+      <button class="profile" data-p="recruiter"><span class="av" style="background:linear-gradient(135deg,#0ea5e9,#0e7490)">R</span><b>Recruiter</b><small>Resume, certs, skills</small></button>
+      <button class="profile" data-p="developer"><span class="av" style="background:linear-gradient(135deg,#22c55e,#15803d)">&lt;/&gt;</span><b>Developer</b><small>Projects and code</small></button>
+      <button class="profile" data-p="creative"><span class="av" style="background:linear-gradient(135deg,#f59e0b,#b45309)">✦</span><b>Creative</b><small>Story and journey</small></button>
     </div>
-    <div class="hero-socials">
-      <a href="https://www.linkedin.com/in/ayushidhiman2915/" target="_blank" class="social-chip">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-        LinkedIn
-      </a>
-      <a href="https://github.com/AyushiiDhiman" target="_blank" class="social-chip">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        GitHub
-      </a>
-      <a href="https://www.researchgate.net/profile/Ayushi-Dhiman" target="_blank" class="social-chip">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-        ResearchGate
-      </a>
-      <a href="https://instagram.com/aau.shhie" target="_blank" class="social-chip">
-        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="var(--bg)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="var(--bg)" stroke-width="2"/></svg>
-        Instagram
-      </a>
-    </div>
+    <p style="color:var(--mute);font-size:13px;margin-top:26px;max-width:420px">Every profile sees the same story. It just changes what plays first.</p>
+    <button class="skip" id="skip">Skip intro</button>
   </div>
-
-  </div>
-</section>
-
-<!-- STATS -->
-<div class="stats-band">
-  <div class="stat"><div class="stat-num">100+</div><div class="stat-label">LeetCode Problems</div></div>
-  <div class="stat"><div class="stat-num">31</div><div class="stat-label">GitHub Repos</div></div>
-  <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Certifications</div></div>
-  <div class="stat"><div class="stat-num">2</div><div class="stat-label">Open Source Programs</div></div>
-  <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Projects Built</div></div>
 </div>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <div class="section-eyebrow">Who I Am</div>
-    <div class="section-divider"></div>
-    <div class="about-grid fade-in">
-      <div class="about-text">
-        <h2 class="section-title">Passionate about <span class="accent">building things</span> that matter</h2>
-        <p>I'm a <strong>pre-final year Btech CSE student</strong> at Graphic Era Deemed to be University, driven by a deep passion for AI/ML, full-stack development, and competitive programming.</p>
-        <p>Doing internship at Flyrank AI at Backend AI Engineering Intern.</p>
-        <p>My journey spans <strong>internship experience at Cognifyz Technologies</strong>, open source contributions in GSSoC & SSOC, cloud certifications from AWS and Azure, and a portfolio of production-grade AI applications.</p>
-        <p>I thrive at the intersection of <strong>intelligent systems and clean UI</strong> — where models meet meaningful experiences. Currently exploring Deep Learning, LLM pipelines, scalable backend architectures & Loop engineering.</p>
-      </div>
-      <div class="about-highlights">
-        <div class="highlight-item">
-          <div class="highlight-icon">🎓</div>
-          <div>
-            <h4>Graphic Era Deemed to be University</h4>
-            <p>B.Tech CSE · 2024–Present</p>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <div class="highlight-icon">💼</div>
-          <div>
-            <h4>Cognifyz Technologies</h4>
-            <p>C++ & AI/ML Intern · Nov 2025 – Jan 2026</p>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <div class="highlight-icon">🌍</div>
-          <div>
-            <h4>Open Source Contributor</h4>
-            <p>GSSoC & SSOC · 2026</p>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <div class="highlight-icon">🏆</div>
-          <div>
-            <h4>McKinsey Forward Program</h4>
-            <p>Program Participant</p>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <div class="highlight-icon">📍</div>
-          <div>
-            <h4>Campus Ambassador</h4>
-            <p>Kshitij, IIT Kharagpur · 2025</p>
-          </div>
-        </div>
-      </div>
+<!-- ============ NAV ============ -->
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:26px;padding:14px clamp(16px,4vw,48px);background:linear-gradient(#0a0a0fee,#0a0a0f00);transition:background .3s}
+nav.solid{background:#0a0a0ff2;backdrop-filter:blur(8px)}
+nav .logo{font-family:'Bebas Neue';font-size:26px;color:var(--accent);letter-spacing:.06em;text-decoration:none}
+nav .links{display:flex;gap:20px;font-size:14px;color:var(--mute);overflow-x:auto;scrollbar-width:none}
+nav .links a{text-decoration:none;white-space:nowrap;transition:color .2s}
+nav .links a:hover{color:#fff}
+nav .who{margin-left:auto;font-size:12px;color:var(--mute);border:1px solid var(--line);padding:4px 10px;border-radius:99px;white-space:nowrap}
+@media(max-width:640px){nav{gap:12px}nav .who{display:none}}
+</style>
+<nav id="nav">
+  <a class="logo" href="#home">AYUSHI</a>
+  <div class="links"><a href="#home">Home</a><a href="#originals">Originals</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#certified">Certified</a><a href="#contact">Contact</a></div>
+  <span class="who" id="who">Profile: Recruiter</span>
+</nav>
+
+<main id="main" style="display:flex;flex-direction:column">
+
+<!-- ============ HERO ============ -->
+<style>
+#home{order:0;position:relative;min-height:100svh;display:flex;align-items:center;padding:110px clamp(16px,5vw,64px) 80px;background:radial-gradient(60% 70% at 78% 40%,#e11d4833,transparent 70%),radial-gradient(40% 50% at 15% 100%,#f59e0b14,transparent 70%)}
+#home .copy{max-width:640px;z-index:2}
+.tag{color:var(--accent);font-weight:700;letter-spacing:.35em;font-size:12px}
+#home h1{font-size:clamp(76px,15vw,190px);line-height:.88;margin:8px 0 14px;background:linear-gradient(180deg,#fff 40%,#9a9aaa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips span{font-size:12px;border:1px solid var(--line);background:#ffffff08;padding:3px 10px;border-radius:5px;color:#d6d6e0}
+.role{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--accent2);margin-bottom:10px}
+#home p.lead{color:#c9c9d6;font-size:17px;max-width:560px}
+.btns{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:6px;border:0;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:#fff;color:#000}.btn.p:hover{background:#ddd}
+.btn.s{background:#ffffff26;color:#fff}.btn.s:hover{background:#ffffff40}
+.btn.off{opacity:.45;pointer-events:none}
+#home .poster{position:absolute;right:clamp(16px,8vw,130px);top:50%;transform:translateY(-50%);width:clamp(180px,28vw,380px);aspect-ratio:3/4;border-radius:18px;background:linear-gradient(160deg,#3b0a1c,#14141c 70%);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 80px #000a}
+#home .poster b{font-family:'Bebas Neue';font-size:clamp(120px,20vw,260px);color:#ffffff14;line-height:1}
+#home .poster em{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;color:var(--mute)}
+@media(max-width:820px){#home .poster{opacity:.35;right:-30px}}
+</style>
+<section id="home">
+  <div class="copy">
+    <div class="tag">A CODING SERIES</div>
+    <h1 class="bebas">AYUSHI<br>DHIMAN</h1>
+    <div class="chips"><span>B.Tech CSE (AI &amp; ML)</span><span>2024 – 2028</span><span>CGPA 7.8</span><span>6 Originals</span><span>Dehradun, India</span></div>
+    <div class="role">FULL-STACK DEVELOPER · REAL-TIME SYSTEMS · AI/ML</div>
+    <p class="lead" id="lead">I build web apps that hold up under pressure: double-booking-proof seat maps, real-time boards and AI features with fallbacks that keep working when the API doesn't.</p>
+    <div class="btns">
+      <a class="btn p" href="#originals">▶ Play projects</a>
+      <a class="btn s" href="#journey">ⓘ My story</a>
+      <a class="btn s off" id="resumeBtn" href="#">Resume</a>
     </div>
+  </div>
+  <div class="poster" aria-hidden="true"><b>AD</b><em>Add your photo: see the PHOTO note in the code</em></div>
+</section>
+
+<!-- ============ CONTINUE EXPLORING ============ -->
+<style>
+section.row{padding:56px clamp(16px,5vw,64px) 8px}
+section.row>h2{font-size:clamp(30px,4.5vw,46px);margin-bottom:6px}
+section.row>p.hint{color:var(--mute);font-size:14px;margin-bottom:22px}
+.eyebrow{color:var(--accent);letter-spacing:.3em;font-size:11px;font-weight:700}
+.scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.scroller>*{scroll-snap-align:start;min-width:0;flex:0 0 auto}
+.mini{width:220px;height:124px;border-radius:var(--r);padding:14px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;position:relative;overflow:hidden;transition:transform .2s;border:1px solid #ffffff14}
+.mini:hover{transform:scale(1.05)}
+.mini b{font-family:'Bebas Neue';font-size:24px;letter-spacing:.03em;line-height:1}
+.mini small{font-size:11px;color:#ffffffb3}
+.mini .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--accent)}
+</style>
+<section class="row" id="explore" style="order:1">
+  <div class="eyebrow">CONTINUE EXPLORING</div>
+  <h2 class="bebas">Pick up where you like</h2>
+  <div class="scroller">
+    <a class="mini" href="#originals" style="background:linear-gradient(135deg,#5b21b6,#1e1b4b)"><b>My Projects</b><small>6 originals</small><i class="bar" style="width:70%"></i></a>
+    <a class="mini" href="#skills" style="background:linear-gradient(135deg,#0e7490,#0c1a2b)"><b>My Skills</b><small>Languages to cloud</small><i class="bar" style="width:45%"></i></a>
+    <a class="mini" href="#journey" style="background:linear-gradient(135deg,#b45309,#2a1405)"><b>My Journey</b><small>5 seasons</small><i class="bar" style="width:30%"></i></a>
+    <a class="mini" href="#certified" style="background:linear-gradient(135deg,#be123c,#2a0610)"><b>Certified</b><small>Azure + AWS</small><i class="bar" style="width:85%"></i></a>
+    <a class="mini" href="#contact" style="background:linear-gradient(135deg,#15803d,#052e16)"><b>Let's Talk</b><small>Open to internships</small><i class="bar" style="width:10%"></i></a>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="container">
-    <div class="section-eyebrow">Technical Arsenal</div>
-    <div class="section-divider"></div>
-    <h2 class="section-title fade-in">Skills & <span class="accent">Technologies</span></h2>
-    <div class="skills-grid fade-in" style="transition-delay:0.1s">
-      <div class="skill-card">
-        <div class="skill-card-header">
-          <div class="skill-icon">💻</div>
-          <h3>Languages</h3>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">C++</span>
-          <span class="skill-tag">C</span>
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">JavaScript</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-header">
-          <div class="skill-icon">⚙️</div>
-          <h3>Core CS</h3>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">DSA</span>
-          <span class="skill-tag">OOP</span>
-          <span class="skill-tag">OS</span>
-          <span class="skill-tag">STL</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-header">
-          <div class="skill-icon">🌐</div>
-          <h3>Frameworks & Libraries</h3>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">React.js</span>
-          <span class="skill-tag">Node.js</span>
-          <span class="skill-tag">Tailwind CSS</span>
-          <span class="skill-tag">Express.js</span>
+<!-- ============ ORIGINALS (PROJECTS) ============ -->
+<style>
+.poster-card{width:300px;height:400px;border-radius:14px;border:1px solid #ffffff1a;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;background:none}
+.poster-card:hover,.poster-card:focus-visible{transform:scale(1.04);box-shadow:0 20px 50px #000a}
+.poster-card .ep{position:absolute;top:10px;right:16px;font-family:'Bebas Neue';font-size:92px;line-height:1;color:#ffffff1f}
+.poster-card .kind{font-size:11px;letter-spacing:.25em;font-weight:700;color:#ffffffb8}
+.poster-card h3{font-size:44px;line-height:.95;margin:6px 0 8px}
+.poster-card p{font-size:13px;color:#ffffffd0}
+.stack{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.stack span{font-size:11px;background:#00000066;border:1px solid #ffffff22;padding:2px 8px;border-radius:4px}
+@media(max-width:520px){.poster-card{width:78vw;height:380px}}
+/* modal */
+#modal{position:fixed;inset:0;z-index:90;background:#000c;display:none;align-items:center;justify-content:center;padding:18px}
+#modal.on{display:flex;animation:rise .3s ease both}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:16px;width:min(760px,100%);max-height:90svh;overflow:auto;position:relative}
+.sheet .top{height:190px;padding:22px 26px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.sheet .top h3{font-size:clamp(40px,7vw,64px);line-height:.95}
+.sheet .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#000a;font-size:20px;line-height:1}
+.sheet .body{padding:20px 26px 28px}
+.sheet h4{font-size:12px;letter-spacing:.2em;color:var(--accent2);margin:18px 0 6px}
+.sheet h4:first-child{margin-top:0}
+.sheet ul{padding-left:18px;color:#d6d6e0;font-size:15px}
+.sheet li{margin:5px 0}
+.sheet p{color:#d6d6e0;font-size:15px}
+.sheet .btns{margin-top:22px}
+</style>
+<section class="row" id="originals" style="order:2">
+  <div class="eyebrow">THE ORIGINALS</div>
+  <h2 class="bebas">Things I built, end to end</h2>
+  <p class="hint">Click any poster to open the episode: what it is, what broke, how I fixed it.</p>
+  <div class="scroller" id="projRow"></div>
+</section>
 
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-header">
-          <div class="skill-icon">🔧</div>
-          <h3>Backend</h3>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">Node.js</span>
-          <span class="skill-tag">Express.js</span>
-          <span class="skill-tag">REST APIs</span>
-          <span class="skill-tag">MongoDB Atlas</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-header">
-          <div class="skill-icon">🤖</div>
-          <h3>AI / ML</h3>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">OpenAI API</span>
-          <span class="skill-tag">Gemini API</span>
-          <span class="skill-tag">scikit-learn</span>
-          <span class="skill-tag">Prompt Eng.</span>
-          <span class="skill-tag">LangGraph</span>
-          <span class="skill-tag">LLM</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-header">
-          <div class="skill-icon">☁️</div>
-          <h3>Cloud & DevOps</h3>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">AWS</span>
-          <span class="skill-tag">Netlify</span>
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">Vercel</span>
-          <span class="skill-tag">Render</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-header">
-          <div class="skill-icon">🛠️</div>
-          <h3>Tools & Practices</h3>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">Postman</span>
-          <span class="skill-tag">Google Colab</span>
-          <span class="skill-tag">Jupyter Notebook</span>
-          <span class="skill-tag">VS Code</span>
-          <span class="skill-tag">API Testing</span>
-          <span class="skill-tag">Debugging</span>
-        </div>
-      </div>
-    </div>
+<!-- ============ SKILLS ============ -->
+<style>
+.skillwrap{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:26px;min-height:300px}
+.cats{display:flex;flex-direction:column;gap:2px}
+.cat{background:none;border:0;border-left:3px solid transparent;text-align:left;padding:12px 16px;font-family:'Bebas Neue';font-size:30px;letter-spacing:.03em;color:var(--mute);transition:all .2s}
+.cat small{display:block;font-family:Inter;font-size:12px;color:var(--mute);letter-spacing:0}
+.cat:hover{color:#fff}
+.cat.on{color:#fff;border-left-color:var(--accent);background:#ffffff0a}
+.pills{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;padding:10px 0}
+.pills span{padding:10px 18px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-weight:600;animation:rise .35s ease both}
+@media(max-width:700px){.skillwrap{grid-template-columns:1fr}.cats{flex-direction:row;overflow-x:auto}.cat{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;font-size:24px}.cat small{display:none}.cat.on{border-bottom-color:var(--accent)}}
+</style>
+<section class="row" id="skills" style="order:3">
+  <div class="eyebrow">SKILL UNIVERSE</div>
+  <h2 class="bebas">The toolbox</h2>
+  <p class="hint">Only things I list here are things I've used in projects or coursework. Ask me about any of them.</p>
+  <div class="skillwrap"><div class="cats" id="cats"></div><div class="pills" id="pills"></div></div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<style>
+.seasons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.season{background:#ffffff0f;border:0;padding:8px 18px;border-radius:99px;font-size:13px;font-weight:600;color:var(--mute);transition:all .2s}
+.season.on{background:#fff;color:#000}
+.epcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;max-width:820px;animation:rise .4s ease both}
+.epcard .n{font-family:'Bebas Neue';font-size:64px;color:#ffffff18;line-height:1}
+.epcard h3{font-size:42px;line-height:1;margin:4px 0 4px}
+.epcard .when{color:var(--accent2);font-size:12px;font-weight:700;letter-spacing:.15em;margin-bottom:12px}
+.epcard p,.epcard li{color:#d6d6e0;font-size:15px}
+.epcard ul{padding-left:18px;margin-top:8px}
+</style>
+<section class="row" id="journey" style="order:4">
+  <div class="eyebrow">MY JOURNEY</div>
+  <h2 class="bebas">Five seasons so far</h2>
+  <div class="seasons" id="seasons" role="tablist"></div>
+  <div class="epcard" id="epcard"></div>
+</section>
+
+<!-- ============ CERTIFIED ============ -->
+<style>
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cert{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;transition:transform .2s,border-color .2s}
+.cert:hover{transform:translateY(-4px);border-color:var(--accent)}
+.cert .org{font-size:11px;letter-spacing:.2em;color:var(--accent2);font-weight:700}
+.cert h3{font-size:28px;margin:6px 0 4px;line-height:1.05}
+.cert p{font-size:13px;color:var(--mute)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+.stat{background:linear-gradient(135deg,#1c1c28,#14141c);border:1px solid var(--line);border-radius:12px;padding:16px 22px}
+.stat b{font-family:'Bebas Neue';font-size:44px;line-height:1;display:block}
+.stat span{font-size:12px;color:var(--mute)}
+</style>
+<section class="row" id="certified" style="order:5">
+  <div class="eyebrow">CERTIFIED</div>
+  <h2 class="bebas">Credentials and practice</h2>
+  <div class="certs">
+    <div class="cert"><div class="org">MICROSOFT</div><h3 class="bebas">Azure Fundamentals</h3><p>Cloud concepts and core Azure services.</p></div>
+    <div class="cert"><div class="org">AWS SKILL BUILDER</div><h3 class="bebas">Well-Architected Proficient</h3><p>Design principles for reliable, secure, efficient cloud systems.</p></div>
+    <div class="cert"><div class="org">AWS SKILL BUILDER</div><h3 class="bebas">AI Practitioner Learning Plan</h3><p>Foundations of AI/ML and generative AI on AWS.</p></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>230+</b><span>LeetCode problems solved</span></div>
+    <div class="stat"><b>100+</b><span>of them Medium</span></div>
+    <div class="stat"><b>100</b><span>Days Badge 2026</span></div>
+    <div class="stat"><b>2</b><span>open-source programs: GSSoC'26, SSoC'26</span></div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="container">
-    <div class="section-eyebrow">Work History</div>
-    <div class="section-divider"></div>
-    <h2 class="section-title fade-in"><span class="accent">Experience</span> & Leadership</h2>
-    <div class="timeline fade-in" style="transition-delay:0.1s">
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-meta">
-            <span class="timeline-role">C++ & AI/ML Intern</span>
-            <span class="timeline-date">Nov 2025 – Jan 2026</span>
-          </div>
-          <div class="timeline-company">Cognifyz Technologies</div>
-          <ul class="timeline-bullets">
-            <li>Developed modular C++ systems using STL and OOP, improving reliability across multiple modules.</li>
-            <li>Built ML pipelines with preprocessing, feature engineering, and evaluation for Linear & Logistic Regression.</li>
-            <li>Applied modular architecture and OOP design patterns for clean, maintainable back-end solutions.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-meta">
-            <span class="timeline-role">Open Source Contributor</span>
-            <span class="timeline-date">May – Aug 2026</span>
-          </div>
-          <div class="timeline-company">GirlScript Summer of Code (GSSoC) & SSOC</div>
-          <ul class="timeline-bullets">
-            <li>Actively contributing to open-source repositories during two concurrent programs.</li>
-            <li>Collaborating with global developer communities on real-world codebases.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-meta">
-            <span class="timeline-role">Campus Ambassador</span>
-            <span class="timeline-date">2025</span>
-          </div>
-          <div class="timeline-company">Kshitij, IIT Kharagpur</div>
-          <ul class="timeline-bullets">
-            <li>Represented IIT KGP's annual techno-management fest across campus, driving outreach and participation.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-meta">
-            <span class="timeline-role">Program Participant</span>
-            <span class="timeline-date">2025</span>
-          </div>
-          <div class="timeline-company">McKinsey Forward Program</div>
-          <ul class="timeline-bullets">
-            <li>Selected for McKinsey's learning program focused on problem-solving, communication, and leadership skills.</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-    <div class="section-eyebrow">What I've Built</div>
-    <div class="section-divider"></div>
-    <h2 class="section-title fade-in">Featured <span class="accent">Projects</span></h2>
-    <div class="projects-grid fade-in" style="transition-delay:0.1s">
-
-      <div class="project-card">
-        <div class="project-num">01 / AI</div>
-        <h3>PromptMaster</h3>
-        <p class="project-desc">Dual-model deep learning pipeline using DistilBERT + BART for prompt quality classification and rewriting. Deployed via Gradio with a dynamic scoring system and animated UI.</p>
-        <div class="project-stack">
-          <span class="stack-tag">DistilBERT</span>
-          <span class="stack-tag">BART</span>
-          <span class="stack-tag">Gradio</span>
-          <span class="stack-tag">Python</span>
-        </div>
-        <a href="https://github.com/AyushiiDhiman" target="_blank" class="project-link">View Code →</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-num">02 / FULL-STACK</div>
-        <h3>Velvets</h3>
-        <p class="project-desc">A mood-based music & book discovery app. Find songs and reads that match how you feel — with personal playlists, a saved library, and AI picks. Built with React, Node.js, and MongoDB.</p>
-        <div class="project-stack">
-          <span class="stack-tag">React.js</span>
-          <span class="stack-tag">Node.js</span>
-          <span class="stack-tag">OpenAI API</span>
-          <span class="stack-tag">MongoDB</span>
-        </div>
-        <a href="https://github.com/AyushiiDhiman/velvets" target="_blank" class="project-link">View Code →</a>
-        <a href="velvets-ten.vercel.app" target="_blank" class="project-link">Project Demo→</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-num">03 / MERN</div>
-        <h3>Spendlytics</h3>
-        <p class="project-desc">Tracking expenses shouldn't feel boring — Spendlytics adds AI categorization and smart insights on top of a clean MERN dashboard.</p>
-        <div class="project-stack">
-          <span class="stack-tag">MERN Stack</span>
-          <span class="stack-tag">Gemini API</span>
-          <span class="stack-tag">MongoDB</span>
-        </div>
-        <a href="https://github.com/AyushiiDhiman/Spendlytics" target="_blank" class="project-link">View Code →</a>
-        <a href="spendlytics-alpha.vercel.app/" target="_blank" class="project-link">Project Demo→</a>
-        </div>
-
-      <div class="project-card">
-        <div class="project-num">04 / C++</div>
-        <h3>EV Charging Aggregator</h3>
-        <p class="project-desc">Route optimization engine using Dijkstra's algorithm covering booking, slot management, and billing. Designed for efficiency across distributed EV charging infrastructure.</p>
-        <div class="project-stack">
-          <span class="stack-tag">C++</span>
-          <span class="stack-tag">Python</span>
-          <span class="stack-tag">Dijkstra</span>
-        </div>
-        <a href="https://github.com/AyushiiDhiman" target="_blank" class="project-link">View Code →</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-num">05 / SYSTEM</div>
-        <h3>RailMaster — Train Platform Allocator</h3>
-        <p class="project-desc">Train Platform Allocation System with a C++ backend using std::map and priority queue, paired with a dark industrial-styled HTML/CSS/JS frontend dashboard.</p>
-        <div class="project-stack">
-          <span class="stack-tag">C++</span>
-          <span class="stack-tag">HTML/CSS/JS</span>
-          <span class="stack-tag">STL</span>
-        </div>
-        <a href="https://github.com/AyushiiDhiman" target="_blank" class="project-link">View Code →</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-num">06 / TESTING</div>
-        <h3>API Testing Framework</h3>
-        <p class="project-desc">Automated API testing framework for validating REST endpoints — covering authentication flows, response schema validation, performance benchmarking, and detailed test reporting.</p>
-        <div class="project-stack">
-          <span class="stack-tag">Postman</span>
-          <span class="stack-tag">JavaScript</span>
-          <span class="stack-tag">Newman</span>
-          <span class="stack-tag">REST APIs</span>
-        </div>
-        <a href="https://github.com/AyushiiDhiman" target="_blank" class="project-link">View Code →</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="certifications">
-  <div class="container">
-    <div class="section-eyebrow">Credentials</div>
-    <div class="section-divider"></div>
-    <h2 class="section-title fade-in"><span class="accent">Certifications</span></h2>
-    <div class="certs-grid fade-in" style="transition-delay:0.1s">
-
-      <div class="cert-card">
-        <div class="cert-icon">☁️</div>
-        <div>
-          <h4>AWS AI Practitioner</h4>
-          <p>AWS Skill Builder</p>
-        </div>
-      </div>
-
-      <div class="cert-card">
-        <div class="cert-icon">🔷</div>
-        <div>
-          <h4>Azure Fundamentals</h4>
-          <p>Microsoft · Skillsoft</p>
-        </div>
-      </div>
-
-      <div class="cert-card">
-        <div class="cert-icon">📮</div>
-        <div>
-          <h4>Postman API Student Expert</h4>
-          <p>Postman</p>
-        </div>
-      </div>
-
-      <div class="cert-card">
-        <div class="cert-icon">☁️</div>
-        <div>
-          <h4>AWS Cloud Essentials Training Badge</h4>
-          <p>AWS</p>
-          <a href="https://www.credly.com/badges/3fb95b97-18fc-4f04-b6a5-8822eac905b8/linked_in_profile" target="_blank" class="project-link">View Badge →</a>
-        </div>
-      </div>
-
-      <div class="cert-card">
-        <div class="cert-icon">🏗️</div>
-        <div>
-          <h4>Well-Architected Proficient Badge</h4>
-          <p>AWS</p>
-          <a href="https://www.credly.com/badges/c601a11a-01e4-490f-b603-972803e1b896/linked_in_profile" target="_blank" class="project-link">View Badge →</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
+<!-- ============ CONTACT ============ -->
+<style>
+#contact{order:6;text-align:center;padding:110px 20px 70px;background:radial-gradient(50% 60% at 50% 0,#e11d4826,transparent 70%)}
+#contact .big{font-size:clamp(54px,12vw,150px);line-height:.9}
+#contact .who2{letter-spacing:.35em;font-size:13px;font-weight:700;margin-top:14px}
+#contact .small{color:var(--mute);font-size:13px;margin-top:6px}
+#contact .btns{justify-content:center}
+.foot{color:var(--mute);font-size:12px;margin-top:60px}
+</style>
 <section id="contact">
-  <div class="container">
-    <div class="contact-wrapper">
-      <div class="section-eyebrow" style="justify-content:center;display:flex;">Let's Connect</div>
-      <div class="section-divider" style="margin:0.6rem auto 1.5rem"></div>
-      <h2 class="section-title fade-in" style="font-size:clamp(2rem,4vw,2.8rem)">Open to <span class="accent">opportunities</span> & collaborations</h2>
-      <p class="fade-in">Whether it's an internship, open source collab, or just a chat about AI and code — my inbox is always open.</p>
-      <a href="mailto:ayushidhiman07@gmail.com" class="btn-primary" style="display:inline-block">Say Hello →</a>
-      <div class="contact-grid fade-in" style="transition-delay:0.15s">
-        <a href="mailto:ayushidhiman07@gmail.com" class="contact-item"><span class="contact-icon">✉️</span> ayushidhiman07@gmail.com</a>
-        <a href="https://www.linkedin.com/in/ayushidhiman2915/" target="_blank" class="contact-item"><span class="contact-icon">💼</span> LinkedIn</a>
-        <a href="https://github.com/AyushiiDhiman" target="_blank" class="contact-item"><span class="contact-icon">🐙</span> GitHub</a>
-        <a href="https://www.researchgate.net/profile/Ayushi-Dhiman" target="_blank" class="contact-item"><span class="contact-icon">📖</span> ResearchGate</a>
-        <a href="https://instagram.com/aau.shhie" target="_blank" class="contact-item"><span class="contact-icon">📸</span> @aau.shhie</a>
-      </div>
-    </div>
+  <div class="eyebrow">THE NEXT EPISODE</div>
+  <h2 class="big bebas">To be continued…</h2>
+  <div class="who2">AYUSHI DHIMAN</div>
+  <div class="small">ayushidhiman07@gmail.com · +91-8266997778</div>
+  <div class="btns">
+    <a class="btn p" id="lnEmail" href="#">▶ Let's build</a>
+    <a class="btn s off" id="lnLinkedin" href="#">LinkedIn ↗</a>
+    <a class="btn s off" id="lnGithub" href="#">GitHub ↗</a>
+    <a class="btn s off" id="lnLeet" href="#">LeetCode ↗</a>
+    <a class="btn s off" id="lnInsta" href="#">Instagram ↗</a>
+    <a class="btn s off" id="lnPin" href="#">Pinterest ↗</a>
   </div>
+  <div class="foot">© 2026 Ayushi Dhiman · Built by hand with HTML, CSS and JavaScript</div>
 </section>
+</main>
 
-<footer>
-  <p>Designed & built with <span>♥</span> by Ayushi Dhiman · 2026</p>
-</footer>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Project details"><div class="sheet" id="sheet"></div></div>
 
 <script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if(e.isIntersecting) { e.target.classList.add('visible'); }
-    });
-  }, { threshold: 0.12 });
+/* ============================================================
+   EDIT ME: replace the empty strings with your real URLs.
+   Any link left empty is automatically shown disabled.
+   PHOTO: to use a photo, put its data/URL in PHOTO below.
+   ============================================================ */
+var LINKS = {
+  linkedin:"https://www.linkedin.com/in/ayushidhiman2915/",
+  github:"https://github.com/AyushiiDhiman",
+  leetcode:"https://leetcode.com/u/https_Ayushi/",
+  instagram:"https://www.instagram.com/aau.shhiee/",
+  pinterest:"https://www.pinterest.com/imayusheee_07/",
+  resume:""
+};
+var PHOTO = "";   // e.g. "me.jpg" if you host the page yourself
 
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+var PROJECTS = [
+ { id:"F01", name:"CineSync", kind:"SMART TICKET BOOKING", grad:"linear-gradient(160deg,#be123c,#1a0710 75%)",
+   one:"A movie booking platform where two people can never book the same seat.",
+   stack:["Flask","MySQL","Socket.IO","JavaScript"], live:"https://cinesync-smart-ticket-booking-syste-nine.vercel.app/", code:"https://github.com/AyushiiDhiman/CineSync-Smart-Ticket-Booking-System",
+   build:["Multi-theatre showtimes, a seat map with 'pick best seats', and group booking (1–6 seats) committed as one atomic unit.",
+          "Transactional payment flow (Razorpay test mode with signature verification): every booking in a group commits or rolls back together.",
+          "Nearby-cinema search using haversine distance, server-side seat pricing, and Socket.IO live chat rooms."],
+   hard:["Double-booking: solved with row-level locking (SELECT ... FOR UPDATE), taking seat locks in sorted-ID order so concurrent requests can't deadlock.",
+         "Added a semaphore that caps concurrent bookings, plus a background scheduler thread that releases expired seat holds.",
+         "Built an ACID Lab of 4 MySQL experiments (partial writes, constraints, lost update, durability), each run with and without protection.",
+         "Found and fixed a stored XSS bug and client-side price tampering."],
+   learn:"Concurrency bugs only show up when you deliberately try to break your own system." },
+ { id:"F02", name:"TaskFlow", kind:"REAL-TIME TASK BOARD", grad:"linear-gradient(160deg,#6d28d9,#12081f 75%)",
+   one:"A Jira-style board that syncs live between users.",
+   stack:["React","Node.js","MongoDB","Socket.IO"], live:"", code:"https://github.com/AyushiiDhiman/TaskFlow",
+   build:["Drag-and-drop tickets across Backlog, In Progress, In Review and Done.",
+          "Real-time sync and live user presence using board-scoped Socket.IO rooms."],
+   hard:["Two people editing the same ticket: used optimistic concurrency. The client sends an expectedUpdatedAt value, and if it's stale the API returns HTTP 409 instead of silently overwriting data."],
+   learn:"Real-time features create concurrency problems that CRUD apps never see." },
+ { id:"F03", name:"Spendlytics", kind:"AI EXPENSE MANAGER", grad:"linear-gradient(160deg,#0e7490,#06161c 75%)",
+   one:"An expense tracker that suggests categories and explains your spending.",
+   stack:["React","Node.js","MongoDB","OpenAI API"], live:"https://spendlytics-alpha.vercel.app/", code:"https://github.com/AyushiiDhiman/Spendlytics",
+   build:["JWT authentication, a modular REST API, and Recharts dashboards (monthly and category-wise). Deployed on Vercel.",
+          "OpenAI API integration to suggest expense categories and generate spending insights."],
+   hard:["The AI can fail or be unavailable, so I added rule-based fallbacks. The app keeps working without the API."],
+   learn:"Treat an AI call like any unreliable network dependency: design the failure path first." },
+ { id:"F04", name:"Velvets", kind:"MOOD-BASED DISCOVERY", grad:"linear-gradient(160deg,#b45309,#1f1005 75%)",
+   one:"Pick a mood, get music and books to match.",
+   stack:["React","Node.js","MongoDB","JWT"], live:"https://velvets-ten.vercel.app", code:"https://github.com/AyushiiDhiman/Velvets",
+   build:["6 mood playlists with YouTube playback and 60+ curated books.",
+          "JWT authentication, saved libraries, likes and custom playlists.",
+          "Recommendations based on each user's likes and saves. Deployed on Vercel."],
+   hard:["Turning likes and saves into useful recommendations with a simple, explainable approach."],
+   learn:"A small product with real user state (auth, saves, likes) teaches more than a static demo." },
+ { id:"F05", name:"Prompt-Master", kind:"NLP EXPERIMENT", grad:"linear-gradient(160deg,#15803d,#06180d 75%)",
+   one:"Classifies a prompt as good or weak, then rewrites weak ones.",
+   stack:["PyTorch","Hugging Face","Gradio"], live:"", code:"https://github.com/AyushiiDhiman/Prompt-Master",
+   build:["Fine-tuned DistilBERT to classify prompts as good or weak, and BART to rewrite weak prompts into more detailed ones.",
+          "Gradio web interface for live use."],
+   hard:["Honest scope: trained on a 30-pair dataset, so this is a proof of concept, not a production model.",
+         "Next step: a larger dataset, a train/validation split, and proper metrics."],
+   learn:"Small data can show a pipeline works. It can't show the model generalizes." },
+ { id:"F06", name:"Rail-Master", kind:"PLATFORM ALLOCATION", grad:"linear-gradient(160deg,#475569,#0b1018 75%)",
+   one:"A train platform allocation system with a C++ core and a web dashboard.",
+   stack:["C++","HTML","CSS","JavaScript"], live:"https://ayushiidhiman.github.io/Rail-Master--A-platform-Allocation-System/", code:"https://github.com/AyushiiDhiman/Rail-Master--A-platform-Allocation-System",
+   build:["Core allocation logic written in C++.","A frontend dashboard built with HTML, CSS and JavaScript."],
+   hard:["Deciding which train gets which platform, and when."],
+   learn:"Separating core logic from the interface keeps each part easier to test and change." }
+];
+
+var SKILLS = {
+ "Languages":["C","C++","Python","JavaScript","SQL"],
+ "Frontend":["React.js","HTML","CSS"],
+ "Backend & DB":["Node.js","Express.js","Flask","REST APIs","JWT","Socket.IO","MySQL","MongoDB"],
+ "AI / ML":["PyTorch","Hugging Face Transformers","scikit-learn","OpenAI API","Gradio"],
+ "Cloud & Tools":["AWS","Microsoft Azure","Git","GitHub","Vercel"],
+ "Core CS":["Data Structures & Algorithms","OOP","DBMS (transactions, ACID, locking)","Operating Systems","Computer Networks"]
+};
+var SUB = {"Languages":"The foundation","Frontend":"What users touch","Backend & DB":"Where the logic lives","AI / ML":"Models and APIs","Cloud & Tools":"Ship it","Core CS":"The fundamentals"};
+
+var SEASONS = [
+ {t:"The Beginning",when:"2024",h:"Starting out",p:"Began B.Tech in Computer Science and Engineering (AI & ML) at Graphic Era (Deemed to be University), Dehradun.",li:["Core subjects: DSA, OOP, DBMS, Operating Systems, Computer Networks","Started solving problems on LeetCode"]},
+ {t:"Enter AI/ML",when:"NOV 2025 – JAN 2026",h:"C++ & AI/ML Intern",p:"Internship at Cognifyz Technologies (remote).",li:["C++ mini projects using STL containers and object-oriented design","ML pipelines on provided datasets: preprocessing, feature engineering and evaluation of Linear and Logistic Regression models"]},
+ {t:"Learning to Build",when:"2025 – 2026",h:"Projects, one by one",p:"Moved from exercises to full applications with auth, databases, real-time features and deployment.",li:["Velvets, Spendlytics and TaskFlow on the MERN-style stack","Learned what breaks when real users and concurrency show up"]},
+ {t:"Building Real Products",when:"2026",h:"Depth over breadth",p:"CineSync pushed me into database transactions, locking and deadlock avoidance. Prompt-Master was my first fine-tuning experiment.",li:["Atomic group bookings with row-level locking","An ACID Lab to prove each protection actually matters","Security fixes: stored XSS and price tampering"]},
+ {t:"Open Source",when:"APR – AUG 2026",h:"Contributing",p:"Contributor in GirlScript Summer of Code (GSSoC'26) and Social Summer of Code (SSoC'26).",li:["Working in other people's codebases, reading issues, opening pull requests"]},
+ {t:"What's Next",when:"NOW",h:"Next episode",p:"Looking for an internship where I can ship real features. I'm also learning mobile development to go along with my web work.",li:["Strengthening UI/UX and responsive design","Building a first mobile app"]}
+];
+
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function setLink(id,url){var a=$(id);if(!a)return;if(url){a.href=url;a.target="_blank";a.rel="noopener";a.classList.remove("off")}else{a.removeAttribute("href");a.classList.add("off")}}
+
+/* ---------- links ---------- */
+setLink("#lnLinkedin",LINKS.linkedin);setLink("#lnGithub",LINKS.github);setLink("#lnLeet",LINKS.leetcode);setLink("#lnInsta",LINKS.instagram);setLink("#lnPin",LINKS.pinterest);setLink("#resumeBtn",LINKS.resume);
+$("#lnEmail").href="mailto:ayushidhiman07@gmail.com";
+if(PHOTO){var po=$("#home .poster");po.innerHTML='<img alt="Ayushi Dhiman" src="'+esc(PHOTO)+'" style="width:100%;height:100%;object-fit:cover">'}
+
+/* ---------- projects ---------- */
+var row=$("#projRow");
+PROJECTS.forEach(function(p,i){
+  var b=el("button","poster-card");b.style.background=p.grad;b.setAttribute("aria-label","Open "+p.name);
+  b.innerHTML='<span class="ep">'+p.id+'</span><span class="kind">'+p.kind+'</span><h3 class="bebas">'+esc(p.name)+'</h3><p>'+esc(p.one)+'</p><div class="stack">'+p.stack.map(function(s){return '<span>'+esc(s)+'</span>'}).join("")+'</div>';
+  b.onclick=function(){openProject(i)};
+  row.appendChild(b);
+});
+var lastFocus=null;
+function openProject(i){
+  var p=PROJECTS[i];lastFocus=document.activeElement;
+  function ul(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}
+  var btns='<div class="btns">'+
+    '<a class="btn p'+(p.live?'':' off')+'" '+(p.live?'href="'+esc(p.live)+'" target="_blank" rel="noopener"':'')+'>▶ Live demo</a>'+
+    '<a class="btn s'+(p.code?'':' off')+'" '+(p.code?'href="'+esc(p.code)+'" target="_blank" rel="noopener"':'')+'>GitHub ↗</a></div>';
+  $("#sheet").innerHTML='<div class="top" style="background:'+p.grad+'"><button class="x" aria-label="Close">×</button><div class="kind" style="font-size:11px;letter-spacing:.25em;font-weight:700;color:#ffffffb8">EPISODE '+p.id.slice(1)+' · '+p.kind+'</div><h3 class="bebas">'+esc(p.name)+'</h3></div>'+
+   '<div class="body"><h4>THE PLOT</h4><p>'+esc(p.one)+'</p><div class="stack" style="margin-top:10px">'+p.stack.map(function(s){return '<span style="background:#ffffff10">'+esc(s)+'</span>'}).join("")+'</div>'+
+   '<h4>WHAT I BUILT</h4>'+ul(p.build)+'<h4>THE HARD PART</h4>'+ul(p.hard)+'<h4>WHAT I LEARNED</h4><p>'+esc(p.learn)+'</p>'+btns+'</div>';
+  $("#modal").classList.add("on");document.body.style.overflow="hidden";
+  $("#sheet .x").onclick=closeModal;$("#sheet .x").focus();
+}
+function closeModal(){$("#modal").classList.remove("on");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$("#modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#modal").classList.contains("on"))closeModal()});
+
+/* ---------- skills ---------- */
+var cats=$("#cats"),pills=$("#pills");
+Object.keys(SKILLS).forEach(function(k,i){
+  var b=el("button","cat"+(i===0?" on":""),esc(k)+'<small>'+esc(SUB[k])+'</small>');
+  b.onclick=function(){[].forEach.call(cats.children,function(c){c.classList.remove("on")});b.classList.add("on");showSkills(k)};
+  cats.appendChild(b);
+});
+function showSkills(k){pills.innerHTML="";SKILLS[k].forEach(function(s,i){var e=el("span",null,esc(s));e.style.animationDelay=(i*50)+"ms";pills.appendChild(e)})}
+showSkills(Object.keys(SKILLS)[0]);
+
+/* ---------- journey ---------- */
+var sBar=$("#seasons");
+function showSeason(i){
+  var s=SEASONS[i];[].forEach.call(sBar.children,function(c,j){c.classList.toggle("on",i===j);c.setAttribute("aria-selected",i===j)});
+  $("#epcard").innerHTML='<div class="n">S'+String(i+1).padStart(2,"0")+'</div><h3 class="bebas">'+esc(s.h)+'</h3><div class="when">'+esc(s.when)+'</div><p>'+esc(s.p)+'</p><ul>'+s.li.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>';
+}
+SEASONS.forEach(function(s,i){var b=el("button","season","S"+(i+1)+" · "+esc(s.t));b.setAttribute("role","tab");b.onclick=function(){showSeason(i)};sBar.appendChild(b)});
+showSeason(0);
+
+/* ---------- profile picker ---------- */
+var PROFILE={
+ recruiter:{name:"Recruiter",order:{certified:1,skills:2,originals:3,journey:4,explore:5},lead:"B.Tech CSE (AI & ML) student, CGPA 7.8. Built 6 projects, 230+ LeetCode problems, Azure and AWS certified, GSSoC'26 and SSoC'26 contributor. Open to internships.",go:"#certified"},
+ developer:{name:"Developer",order:{originals:1,skills:2,journey:3,certified:4,explore:5},lead:"I build web apps that hold up under pressure: double-booking-proof seat maps, real-time boards and AI features with fallbacks that keep working when the API doesn't.",go:"#originals"},
+ creative:{name:"Creative",order:{journey:1,originals:2,skills:3,certified:4,explore:5},lead:"I like turning ideas into things people can click: a mood-based music and book app, a live task board, a movie booking flow. Here is the story behind them.",go:"#journey"}
+};
+function applyProfile(key,jump){
+  var p=PROFILE[key]||PROFILE.developer;
+  $("#who").textContent="Profile: "+p.name;$("#lead").textContent=p.lead;
+  Object.keys(p.order).forEach(function(id){var s=document.getElementById(id);if(s)s.style.order=p.order[id]});
+  try{sessionStorage.setItem("ad_profile",key)}catch(e){}
+  $("#intro").classList.add("gone");document.body.style.overflow="";
+  if(jump)setTimeout(function(){location.hash=p.go.slice(1)},400);
+}
+[].forEach.call(document.querySelectorAll(".profile"),function(b){b.onclick=function(){applyProfile(b.dataset.p,true)}});
+$("#skip").onclick=function(){applyProfile("developer",false)};
+document.body.style.overflow="hidden";
+var saved=null;try{saved=sessionStorage.getItem("ad_profile")}catch(e){}
+if(saved&&PROFILE[saved]){applyProfile(saved,false)}
+else{setTimeout(function(){$("#splash").style.display="none";$("#picker").classList.add("on");var f=$(".profile");if(f)f.focus()},1900)}
+
+/* ---------- nav style ---------- */
+addEventListener("scroll",function(){$("#nav").classList.toggle("solid",scrollY>40)},{passive:true});
 </script>
-
 </body>
 </html>
